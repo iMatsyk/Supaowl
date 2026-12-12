@@ -35,7 +35,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--acc);ou
 <button id="skip" data-t="skip">Skip</button>
 
 <style>
-#branch{position:fixed;left:0;top:-50px;width:480px;height:290px;z-index:70;pointer-events:none;overflow:visible}
+#branch{position:absolute;left:0;top:-50px;width:480px;height:290px;z-index:70;pointer-events:none;overflow:visible}
 #branch .st{fill:none;stroke-linejoin:round;stroke:var(--ink);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
 body.grown #branch .st{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.2,1)}
 #branch .pop{transform-box:fill-box;transform-origin:50% 0;transform:scale(0)}
@@ -43,7 +43,7 @@ body.grown #branch .pop{transform:scale(1);transition:transform .7s cubic-bezier
 #branch .w{opacity:.14}
 #br,#br .fr{transform-box:view-box}
 #br{transform-origin:0 470px}
-#branch image{opacity:0;transition:opacity .9s ease}body.grown #branch image{opacity:1}body.grown .clouds{opacity:1}h1 .ow{color:#9C7433}
+#branch image{opacity:0;transition:opacity .9s ease}body.grown #branch image{opacity:1}body.grown .clouds{opacity:1}body.landed #owl,body.landed #home{position:absolute}h1 .ow{color:#9C7433}
 #home{position:fixed;z-index:85;border:0;background:none;cursor:pointer;border-radius:40%;display:none}
 body.landed #home{display:block}
 .nav{position:fixed;z-index:75;top:0;right:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px;align-items:center;padding:18px max(4vw,16px);font-size:15px;opacity:0;transition:opacity .8s .6s}
@@ -307,27 +307,26 @@ const owlBox=bbs[bbs.length-1];
 
 // ---- perch geometry: where the owl sits on the persimmon branch
 const branch=document.getElementById('branch'),perch=document.getElementById('perch');
-function target(){const cs=getComputedStyle(svg),W=parseFloat(cs.width),H=parseFloat(cs.height),left=parseFloat(cs.left),top=parseFloat(cs.top);
+function target(){const cs=getComputedStyle(svg),ab=cs.position==="absolute",W=parseFloat(cs.width),H=parseFloat(cs.height),left=parseFloat(cs.left)-(ab?scrollX:0),top=parseFloat(cs.top)-(ab?scrollY:0);
  const k=Math.min(W/cam[2],H/cam[3]),ox=left+(W-cam[2]*k)/2,oy=top+(H-cam[3]*k)/2,
   cx=ox+((owlBox[0]+owlBox[2])/2-cam[0])*k,by=oy+(owlBox[3]-cam[1])*k,oh=(owlBox[3]-owlBox[1])*k;
  const br=branch.getBoundingClientRect(),bs=br.width/1125,px=br.left+600*bs,py=br.top+358*bs,s=210*bs/oh;
  return{s,px,py,bs,tx:px-left-s*(cx-left),ty:py+5*bs-top-s*(by-top)}}
 const homeB=document.getElementById('home');
-const place=()=>{const t=target(),hh=220*t.bs,ww=hh*(owlBox[2]-owlBox[0])/(owlBox[3]-owlBox[1]);Object.assign(homeB.style,{left:t.px-ww/2+'px',top:t.py-hh+'px',width:ww+'px',height:hh+8+'px'});svg.style.transform=`translate(${t.tx.toFixed(1)}px,${t.ty.toFixed(1)}px) scale(${t.s.toFixed(4)})`};
+const place=()=>{const t=target(),hh=220*t.bs,ww=hh*(owlBox[2]-owlBox[0])/(owlBox[3]-owlBox[1]);const ab=getComputedStyle(homeB).position==='absolute',sx=ab?scrollX:0,sy=ab?scrollY:0;Object.assign(homeB.style,{left:t.px-ww/2+sx+'px',top:t.py-hh+sy+'px',width:ww+'px',height:hh+8+'px'});svg.style.transform=`translate(${t.tx.toFixed(1)}px,${t.ty.toFixed(1)}px) scale(${t.s.toFixed(4)})`};
 
 let skipped=false,flying=false;
 const skipB=document.getElementById('skip'),veil=document.getElementById('veil');
 async function fly(){if(flying)return;flying=true;skipB.classList.add('off');CAP.classList.add('gone');
  document.body.classList.add('grown','ready');document.body.classList.remove('locked');
  const t=target();
- if(calm){place();veil.classList.add('off');document.body.classList.add('landed');return}
+ if(calm){document.body.classList.add('landed');place();veil.classList.add('off');return}
  veil.classList.add('off');
  // arc: up and slightly right first, then sweep down onto the branch from the right
  const cx=.15*t.tx+.12*innerWidth,cy=Math.min(0,t.ty)-.08*innerHeight,kf=[];
  for(let i=0;i<=24;i++){const u=i/24,e=ease(u),x=(1-e)*(1-e)*0+2*(1-e)*e*cx+e*e*t.tx,y=2*(1-e)*e*cy+e*e*t.ty,sc=1+(t.s-1)*(1-Math.pow(1-u,1.6));kf.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(4)})`})}
  const D=1900,an=svg.animate(kf,{duration:D,easing:'linear',fill:'forwards'});
- flap(15,D,4.5);await an.finished;place();an.cancel();
- document.body.classList.add('landed');
+ flap(15,D,4.5);await an.finished;document.body.classList.add('landed');place();an.cancel();
  // landing: the branch dips under the owl's weight, the fruit swings
  
  const dip=3.4/t.s;svg.animate([{transform:'translateY(0)'},{transform:`translateY(${dip}px)`},{transform:`translateY(${-dip*.35}px)`},{transform:'translateY(0)'}],{duration:1300,easing:'ease-out',composite:'add'});
