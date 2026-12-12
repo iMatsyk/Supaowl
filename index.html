@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supaowl · Web design</title>
+<meta name="claude:search" content="Personal business-card website of a web designer called Supaowl. On opening, a square sheet of paper folds step by step into an origami owl, which then flies to the top-left corner and perches on a persimmon branch as the site's logo. The first level is styled as classic Japan: washi paper, an octagonal window with layered shadows of a bird on a branch, a maple tree with glowing paper lanterns, vertical calligraphy, a red seal and drifting seigaiha waves. Bilingual: English and Russian.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Megrim&family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;700&family=Jost:wght@400;500&family=Marcellus+SC&family=Forum&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE quiet, crafted, poetic — a studio card, not an ad
+   IDEA a washi-paper print: the owl is folded from the visitor's idea, then lives on a persimmon branch
+   PICTURE the folding owl, then a moon window (marumado) with branch-and-bird shadows; seigaiha waves below
+   COLOUR palette P139 only: cream paper, dark-brown ink, rust (persimmons, seal), sage (leaves, waves)
+   TYPE Cormorant Garamond for the name, Shippori Mincho for kanji, Jost for small text; LAYOUT poster: window + name, ruled footer line */
+:root{color-scheme:light dark;--bg:light-dark(#EADCC6,#2B2B2B);--sf:light-dark(#DFCFB5,#3a3a3a);--ink:light-dark(#2B2B2B,#EADCC6);--rust:#7A0E0E;--sage:#C9A062;--acc:light-dark(#7A0E0E,#C9A062);--onacc:light-dark(#fff,#2B2B2B);--glow:light-dark(#F6EDE0,#4a4540)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .23 0 0 0 0 .14 0 0 0 0 .04 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.locked{overflow:hidden}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="locked">
+
+<style>
+#veil{position:fixed;inset:0;background:var(--bg);background-image:inherit;z-index:50;transition:opacity 1.1s ease}
+#veil.off{opacity:0;pointer-events:none}
+#owl{position:fixed;z-index:80;width:min(94vw,640px);height:min(64vh,620px);left:calc(50% - min(47vw,320px));top:calc(50% - min(32vh,310px));overflow:visible;transform-origin:0 0;pointer-events:none}
+#cap{opacity:0;transform:translateY(24px) scale(.9);transform-box:fill-box;transform-origin:center}
+#cap text{font:400 66px Megrim,sans-serif;fill:var(--ink)}
+#cap.show{opacity:1;transform:none;transition:opacity .5s ease-out,transform .75s cubic-bezier(.18,.9,.25,1.25)}
+#cap.gone{opacity:0;transition:opacity .4s}
+#skip{position:fixed;z-index:90;right:max(4vw,16px);bottom:max(4vh,16px);background:none;border:1px solid currentColor;border-radius:999px;padding:10px 20px;min-height:44px;cursor:pointer;opacity:.75;transition:opacity .3s}
+#skip:hover{opacity:1}#skip.off{opacity:0;pointer-events:none}
+</style>
+<div id="veil"></div>
+<svg id="owl" viewBox="0 0 400 400" aria-hidden="true"><g id="paper"></g><g id="cap"><text x="200" y="414" text-anchor="middle" dominant-baseline="central">our vision</text></g></svg>
+<button id="skip" data-t="skip">Skip</button>
+
+<style>
+#branch{position:fixed;left:0;top:-50px;width:480px;height:290px;z-index:70;pointer-events:none;overflow:visible}
+#branch .st{fill:none;stroke-linejoin:round;stroke:var(--ink);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+body.grown #branch .st{stroke-dashoffset:0;transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.2,1)}
+#branch .pop{transform-box:fill-box;transform-origin:50% 0;transform:scale(0)}
+body.grown #branch .pop{transform:scale(1);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+#branch .w{opacity:.14}
+#br,#br .fr{transform-box:view-box}
+#br{transform-origin:0 470px}
+#branch image{opacity:0;transition:opacity .9s ease}body.grown #branch image{opacity:1}
+#home{position:fixed;z-index:85;border:0;background:none;cursor:pointer;border-radius:40%;display:none}
+body.landed #home{display:block}
+.nav{position:fixed;z-index:75;top:0;right:0;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px;align-items:center;padding:18px max(4vw,16px);font-size:15px;opacity:0;transition:opacity .8s .6s}
+body.ready .nav{opacity:1}
+.nav a{color:inherit;text-decoration:none;padding:10px 2px;border-bottom:1px solid transparent}.nav a:hover{border-color:currentColor}
+.lang{position:relative;display:flex;gap:3px;padding:4px 3px;background:#2B2B2B;border-radius:3px;box-shadow:0 3px 8px #2B2B2B33,inset 0 0 0 1px #ffffff18}
+.lang button{position:relative;width:44px;height:60px;border:0;border-radius:1px;padding:0;overflow:hidden;cursor:pointer;background:#2a2019}
+.lang .room{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lang .door{position:absolute;z-index:2;top:4px;left:3px;width:44px;height:60px;pointer-events:none;background-color:#EADCC6;background-image:linear-gradient(90deg,transparent calc(26% - .75px),#2B2B2Ba0 calc(26% - .75px) calc(26% + .75px),transparent calc(26% + .75px) calc(74% - .75px),#2B2B2Ba0 calc(74% - .75px) calc(74% + .75px),transparent calc(74% + .75px)),linear-gradient(transparent calc(33.3% - .75px),#2B2B2Ba0 calc(33.3% - .75px) calc(33.3% + .75px),transparent calc(33.3% + .75px) calc(66.6% - .75px),#2B2B2Ba0 calc(66.6% - .75px) calc(66.6% + .75px),transparent calc(66.6% + .75px));box-shadow:inset 0 0 0 1px #2B2B2B80,1px 0 2px #2B2B2B55}
+.lang .door.front{z-index:3}.lang.go .door{transition:transform .85s cubic-bezier(.5,.05,.25,1)}
+.lang button span{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);font:400 12.5px/1 'Marcellus SC',serif;letter-spacing:.02em;color:#2B2B2B;pointer-events:none;transition:top .45s .35s cubic-bezier(.4,0,.2,1),color .4s .3s}
+.lang button[aria-pressed=true] span{top:10px;color:#EADCC6}
+@media(max-width:600px){#branch{width:260px;height:157px;top:-18px}.nav{padding:12px}.nav a{display:none}}
+</style>
+<svg id="branch" viewBox="0 0 1125 679" aria-hidden="true"><g id="br"><image href="plum.webp" width="1125" height="679"/></g></svg>
+<button id="home" aria-label="Supaowl"></button>
+<nav class="nav"><a href="#proces" data-t="nav1">Process</a><a href="#dalje" data-t="nav2">Styles</a>
+ <div class="lang" role="group" aria-label="Language"><button data-l="en"><svg class="room" viewBox="0 0 34 46" aria-hidden="true"><rect width="34" height="46" fill="#3b2f27"/><rect y="31" width="34" height="15" fill="#6b5536"/><path d="M0 38H34M17 31V46" stroke="#C9A062" stroke-opacity=".45" stroke-width=".6"/><rect y="29.5" width="34" height="1.6" fill="#2a2019"/><rect x="10" y="36" width="14" height="3" fill="#2a2019"/><path d="M12 36l1-4h8l1 4z" fill="#B85A2B"/><path d="M17 32c-1-3 2-5 0-8" stroke="#1d1510" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="13.5" cy="23.5" rx="5" ry="2.6" fill="#C9A062"/><ellipse cx="20.5" cy="21.5" rx="4.6" ry="2.3" fill="#C9A062"/><ellipse cx="17" cy="19" rx="3.4" ry="1.9" fill="#C9A062"/></svg><span>EN</span></button><button data-l="ru"><svg class="room" viewBox="0 0 34 46" aria-hidden="true"><rect width="34" height="46" fill="#3b2f27"/><rect y="31" width="34" height="15" fill="#6b5536"/><path d="M0 38H34M17 31V46" stroke="#C9A062" stroke-opacity=".45" stroke-width=".6"/><rect y="29.5" width="34" height="1.6" fill="#2a2019"/><rect x="5" y="33" width="24" height="2.4" rx=".8" fill="#B85A2B"/><path d="M7 35.4V40M27 35.4V40" stroke="#B85A2B" stroke-width="1.6"/><path d="M10 33c0-4.6 6-4.6 6 0z" fill="#1d1510"/><path d="M16 30.5q3-.6 2.6 2" stroke="#1d1510" stroke-width="1" fill="none"/><rect x="11.8" y="27.6" width="2.4" height="1.2" rx=".5" fill="#1d1510"/><rect x="20" y="30.6" width="4" height="2.4" rx=".8" fill="#EADCC6"/></svg><span>RU</span></button><button data-l="sr"><svg class="room" viewBox="0 0 34 46" aria-hidden="true"><rect width="34" height="46" fill="#3b2f27"/><rect y="31" width="34" height="15" fill="#6b5536"/><path d="M0 38H34M17 31V46" stroke="#C9A062" stroke-opacity=".45" stroke-width=".6"/><rect y="29.5" width="34" height="1.6" fill="#2a2019"/><rect x="12.5" y="15" width="9" height="13" fill="#EADCC6" stroke="#C9A062" stroke-width=".8"/><path d="M11.5 15h11M11.5 28h11" stroke="#1d1510" stroke-width="1.3"/><path d="M17 17.5v8M15.4 19.5h3.2M15.8 23h2.4" stroke="#1d1510" stroke-width=".8"/><path d="M25 37c-2.6 0-2.6-4 0-4s2.6 4 0 4z" fill="#1d1510"/><path d="M25 33c-1-3-4-4-6-5M25 33c1-3 3-4 4-6" stroke="#C9A062" stroke-width="1" fill="none"/><circle cx="29" cy="26.5" r="1.3" fill="#B85A2B"/></svg><span>SR</span></button><i class="door" aria-hidden="true"></i><i class="door" aria-hidden="true"></i></div></nav>
+
+<style>
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;padding-top:clamp(120px,14vh,140px);padding-bottom:0}
+.rv{opacity:0;transform:translateY(14px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+body.ready .rv{opacity:1;transform:none}
+.poster{position:relative;z-index:1;flex:1;display:grid;grid-template-columns:auto minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:end;max-width:1240px;width:100%;margin:0 auto}
+.tate{writing-mode:vertical-rl;font:500 clamp(18px,1.8vw,24px)/1.5 'Shippori Mincho',serif;letter-spacing:.32em;align-self:start;display:flex;flex-direction:row;align-items:center;gap:22px;margin-top:48px}
+.seal{writing-mode:horizontal-tb;width:46px;height:46px;display:grid;place-items:center;background:var(--rust);color:#EADCC6;font:700 26px 'Shippori Mincho',serif;letter-spacing:0;border-radius:5px;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px #EADCC655}
+.win{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center;align-self:center}
+.win svg{width:100%;height:100%;display:block;overflow:visible}
+#wbird{transform-box:view-box;transform-origin:226.9px 302.5px;animation:wpeck 8s ease-in-out infinite}@keyframes wpeck{0%,16%,34%,56%,66%,100%{transform:none}20%,25%,30%{transform:rotate(9deg)}22.5%,27.5%{transform:rotate(4deg)}59%,63%{transform:rotate(-13deg)}80%{transform:translateY(-1px) scaleY(1.02)}}
+#sway{transform-box:view-box;transform-origin:470px 300px;animation:sway 6.5s ease-in-out infinite}
+#swayM{transform-box:view-box;transform-origin:470px 470px;animation:sway 9s ease-in-out infinite reverse}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+.lay{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.name{padding-bottom:clamp(8px,3vh,36px);padding-top:180px}
+.name h1{margin:0;font:600 clamp(60px,9.4vw,132px)/.92 'Cormorant Garamond',serif;letter-spacing:-.01em}
+.sub{display:block;margin:12px 0 26px;color:var(--acc);font:500 15px Jost,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+.lead{font:500 clamp(24px,2.4vw,32px)/1.2 'Cormorant Garamond',serif;margin:0 0 12px;text-wrap:balance;max-width:24ch}
+.body{margin:0;max-width:42ch;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;background:var(--acc);color:var(--onacc);text-decoration:none;font-weight:500}
+.btn:hover{filter:brightness(1.08)}
+.waves{position:relative;z-index:2;height:clamp(70px,11vh,110px);margin:0 calc(-1*max(5vw,16px)) 0;background:var(--sf);overflow:hidden}
+.waves svg{width:calc(100% + 80px);height:100%;display:block;animation:drift 14s linear infinite}
+@keyframes drift{to{transform:translateX(-40px)}}
+:root{--sw:min(48vw,calc((100svh - 208px)*.7518));--tw:min(56vw,calc((100svh - 104px)*.7518))}
+@media(min-width:901px){.nav{right:calc(var(--tw)*.41)}.scene .win{translate:calc(var(--tw)*-.396) calc(var(--tw)*.027)}}@media(min-width:901px) and (max-width:1300px){.scene .win{translate:calc(var(--tw)*-.2) calc(var(--tw)*.027)}}@media(min-width:901px) and (max-width:1200px){.scene .win{translate:calc(var(--tw)*.04) calc(var(--tw)*.04)}}
+.scene{position:absolute;z-index:1;right:0;bottom:clamp(70px,11vh,110px);width:var(--tw);aspect-ratio:736/979}
+.scene .tree{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene .lan{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.scene .win{position:absolute;left:calc(var(--tw)*.23 - var(--sw)*.56);bottom:2%;width:calc(var(--sw)*.56);max-width:none}
+.poster{max-width:max(420px,calc(100vw - var(--tw)*1.166 - var(--sw)*.56 - max(5vw,16px)*2 - 24px))!important;margin:0!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important}
+.name{padding-top:0!important}.name h1,.name .lead{font-family:Forum,serif!important;font-weight:400!important}.name h1{letter-spacing:0}.name .sub,.name .body{font-family:Inter,system-ui,sans-serif!important}.name h1{font-size:clamp(52px,6.6vw,124px)!important}
+@media(max-width:900px){.scene{position:relative;right:auto;bottom:auto;width:min(100%,460px);margin:0 auto 28px}.scene .win{left:-2%;width:50%}.scene{width:min(100%,460px)!important}.poster{max-width:none!important}}
+.lant{animation:swing 5.5s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.lant{pointer-events:auto;cursor:pointer;outline:none}
+.halo{transition:opacity 2s}.lant:not(.off) .halo{animation:hglow 8s ease-in-out infinite}@keyframes hglow{0%,100%{opacity:.85}13%{opacity:1}24%{opacity:.7}39%{opacity:.92}51%{opacity:.62}64%{opacity:.95}78%{opacity:.75}90%{opacity:1}}
+.lant.off .halo{opacity:0}
+.lim{transition:filter 1.6s cubic-bezier(.5,0,.3,1);filter:brightness(1.1) saturate(1.15) drop-shadow(0 0 6px #FFC45E99)}.lant.off .lim{filter:saturate(.72) contrast(.94) opacity(.9);transition:filter .6s}
+.lant .flame{mix-blend-mode:screen}
+.dim{opacity:0;transition:opacity 1.6s cubic-bezier(.5,0,.3,1)}.lant.off .dim{opacity:.5;transition:opacity .6s}
+.flame{opacity:0;transform-box:fill-box;transform-origin:50% 85%;transition:opacity 1.8s cubic-bezier(.6,0,.3,1)}.lant.off .flame{transition:opacity .5s}
+.lant:not(.off) .flame{opacity:1;animation:fire 6.5s ease-in-out infinite}
+@keyframes fire{0%{transform:scale(1,1);opacity:.9}9%{transform:scale(.95,1.06);opacity:1}17%{transform:scale(1.03,.95);opacity:.78}26%{transform:scale(.97,1.04);opacity:.95}38%{transform:scale(1.02,.97);opacity:.7}47%{transform:scale(.94,1.08);opacity:1}58%{transform:scale(1.04,.96);opacity:.82}66%{transform:scale(.99,1.02);opacity:.92}77%{transform:scale(.96,1.07);opacity:.74}88%{transform:scale(1.03,.97);opacity:.98}100%{transform:scale(1,1);opacity:.9}}
+.lant:focus-visible .dim{outline:2px solid var(--acc)}
+#bird{transform-box:view-box;transform-origin:262px 281px;animation:hop 3.2s ease-in-out infinite}
+#bpose{transform-box:view-box;transform-origin:250px 258px;animation:peck 8s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:none}50%{transform:translateY(-1.5px) scaleY(1.03)}}
+@keyframes peck{0%,18%,34%,58%,66%,100%{transform:none}21%,25%,29%{transform:rotate(11deg)}23%,27%,31%{transform:rotate(6deg)}61%,64%{transform:rotate(-14deg)}}
+@media(max-width:900px){.hero{padding-top:170px}.poster{grid-template-columns:auto minmax(0,1fr)}.name{grid-column:1/-1;padding-top:0}.win{max-width:420px}}
+@media(max-width:600px){.hero{padding-top:140px}.poster{grid-template-columns:minmax(0,1fr)}.tate{writing-mode:horizontal-tb;flex-direction:row;margin-top:0;letter-spacing:.2em;justify-content:center;font-size:17px}.win{max-width:330px}}
+</style>
+<header class="band hero" id="top">
+ <div class="scene rv" style="transition-delay:.15s">
+  <img class="tree" src="tree.webp" alt="" width="736" height="979">
+  <svg class="lan" viewBox="0 0 736 979" aria-hidden="true"><defs><radialGradient id="flameG" cx="50%" cy="55%" r="58%"><stop offset="0" stop-color="#FFF4C8" stop-opacity=".9"/><stop offset=".45" stop-color="#FFC45E" stop-opacity=".45"/><stop offset="1" stop-color="#FF8A2E" stop-opacity="0"/></radialGradient><radialGradient id="halo"><stop offset="0" stop-color="#F6EDE0" stop-opacity=".9"/><stop offset="1" stop-color="#F6EDE0" stop-opacity="0"/></radialGradient></defs><g class="lpos" data-n="chochin" data-hx="258" data-hy="262" transform="translate(253 -132)"><g class="lant off" tabindex="0" role="button" aria-pressed="false" aria-label="Lantern" style="transform-origin:258px 262px;animation-delay:0s"><circle class="halo" cx="265" cy="341" r="67" fill="url(#halo)"/><image class="lim" href="lantern-chochin.webp" x="231.2" y="262" width="67.1" height="165"/><ellipse class="flame" cx="265" cy="341" rx="24.1" ry="28.1" fill="url(#flameG)"/></g></g><g class="lpos" data-n="redround" data-hx="368" data-hy="452" transform="translate(69 28)"><g class="lant off" tabindex="0" role="button" aria-pressed="false" aria-label="Lantern" style="transform-origin:368px 452px;animation-delay:1.3s"><circle class="halo" cx="366" cy="500" r="86" fill="url(#halo)"/><image class="lim" href="lantern-redround.webp" x="322.9" y="452" width="85.9" height="115"/><ellipse class="flame" cx="366" cy="500" rx="30.9" ry="23.0" fill="url(#flameG)"/></g></g><g class="lpos" data-n="yellow" data-hx="150" data-hy="448" transform="translate(84 -181)"><g class="lant off" tabindex="0" role="button" aria-pressed="false" aria-label="Lantern" style="transform-origin:150px 448px;animation-delay:0.7s"><circle class="halo" cx="151" cy="523" r="52" fill="url(#halo)"/><image class="lim" href="lantern-yellow.webp" x="125.0" y="448" width="52.0" height="150"/><ellipse class="flame" cx="151" cy="523" rx="18.7" ry="36.0" fill="url(#flameG)"/></g></g></svg>
+  <div class="win"><svg viewBox="0 0 440 440" role="img" aria-label="Octagonal window with shadows of a bird on a branch, blossoms and a lattice"><defs><filter id="wsoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter><mask id="wmask"><polygon points="423.0,304.1 304.1,423.0 135.9,423.0 17.0,304.1 17.0,135.9 135.9,17.0 304.1,17.0 423.0,135.9" fill="#fff" filter="url(#wsoft)"/></mask></defs><g mask="url(#wmask)"><image href="window-base.webp" width="440" height="440"/><g id="wbird"><image href="window-bird.webp" x="194.6" y="244.1" width="72.2" height="90.1"/></g></g></svg></div>
+ </div>
+ <div class="poster">
+  <div class="tate rv" lang="ja" style="transition-delay:.3s">紙は形を夢見る<span class="seal">梟</span></div>
+  <div class="name">
+   <h1 class="rv" style="transition-delay:.45s">Supaowl</h1>
+   <span class="sub rv" style="transition-delay:.55s">Web design</span>
+   <p class="lead rv" style="transition-delay:.7s" data-t="lead">Websites folded from your idea</p>
+   <p class="body rv" style="transition-delay:.8s" data-t="body"></p>
+  </div>
+ </div>
+ <div class="waves" aria-hidden="true"><svg id="sei"></svg></div>
+</header>
+
+<style>
+.proc{max-width:1240px;margin:0 auto}
+.proc h2{font:600 clamp(32px,4vw,52px)/1.05 'Cormorant Garamond',serif;margin:0 0 clamp(24px,4vw,44px);text-wrap:balance}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.step{padding:6px clamp(16px,2.6vw,36px) 10px;border-left:1px solid color-mix(in srgb,var(--ink) 30%,transparent)}
+.step b{display:block;font:700 clamp(54px,6vw,80px)/1 'Shippori Mincho',serif;color:var(--acc);margin-bottom:14px}
+.step h3{font:600 26px/1.1 'Cormorant Garamond',serif;margin:0 0 8px}.step p{margin:0;max-width:34ch;opacity:.85}
+.next{background:var(--ink);color:var(--bg);text-align:center}
+.next p{margin:0 auto;max-width:46ch;font:500 clamp(22px,2.4vw,30px)/1.3 'Cormorant Garamond',serif}
+.next small{display:block;margin-top:10px;font:400 14px Jost,sans-serif;opacity:.7}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}.step{border-left:0;border-top:1px solid color-mix(in srgb,var(--ink) 30%,transparent);padding:18px 0 0}}
+</style>
+<section class="band" id="proces"><div class="proc">
+ <h2 data-t="ph">From paper to form</h2>
+ <div class="steps">
+  <div class="step"><b lang="ja">紙</b><h3 data-t="s1">Idea</h3><p data-t="s1t"></p></div>
+  <div class="step"><b lang="ja">折</b><h3 data-t="s2">Folding</h3><p data-t="s2t"></p></div>
+  <div class="step"><b lang="ja">形</b><h3 data-t="s3">Form</h3><p data-t="s3t"></p></div>
+ </div></div></section>
+<section class="band next" id="dalje"><p data-t="next"></p><small data-t="nexts"></small></section>
+
+<script>
+{
+const T={
+ en:{skip:'Skip',nav1:'Process',nav2:'Styles',lead:'Websites folded from your idea',body:'Design and build of websites for brands, venues, local producers and small and medium businesses — in several languages, with motion and style people remember.',cta:'How I work',ph:'From paper to form',s1:'Idea',s1t:'I listen to what you need: your business, your guests, your tone. That becomes the sheet of paper.',s2:'Folding',s2t:'Design, colour and motion, fold by fold, like origami.',s3:'Form',s3t:'A finished, living site in the languages your guests speak.',next:'Every level of this site is a different style. The next one is being folded right now.',nexts:'In progress'},
+ ru:{skip:'Пропустить',nav1:'Процесс',nav2:'Стили',lead:'Сайты, которые складываются из идеи',body:'Дизайн и создание сайтов для брендов, заведений, местных производств, малого и среднего бизнеса — на нескольких языках, с анимацией и стилем, которые запоминаются.',cta:'Как я работаю',ph:'От листа к форме',s1:'Идея',s1t:'Слушаю, что вам нужно: дело, гости, интонация. Всё это становится листом бумаги.',s2:'Складывание',s2t:'Дизайн, цвета и анимация — сгиб за сгибом, как оригами.',s3:'Форма',s3t:'Готовый живой сайт на языках, на которых говорят ваши гости.',next:'Каждый уровень этого сайта — другой стиль. Следующий как раз складывается.',nexts:'В работе'},
+ sr:{skip:'Preskoči',nav1:'Proces',nav2:'Stilovi',lead:'Sajtovi koji se slažu iz ideje',body:'Dizajn i izrada sajtova za brendove, lokale, lokalne proizvođače, mala i srednja preduzeća — na više jezika, sa animacijom i stilom koji se pamte.',cta:'Kako radim',ph:'Od papira do forme',s1:'Ideja',s1t:'Slušam šta vam je potrebno: posao, gosti, ton. Sve to postaje list papira.',s2:'Savijanje',s2t:'Dizajn, boje i animacija — pregib po pregib, kao origami.',s3:'Forma',s3t:'Gotov, živ sajt na jezicima kojima govore vaši gosti.',next:'Svaki nivo ovog sajta je drugi stil. Sledeći se upravo savija.',nexts:'U izradi'}};
+const HL={en:'en',ru:'ru',sr:'sr-Latn'};
+const ORD=['en','ru','sr'],doors=[...document.querySelectorAll('.lang .door')];let openI=-1;
+function placeDoors(l){const n=ORD.indexOf(l);if(openI<0){let k=0;ORD.forEach((x,i)=>{if(i!==n)doors[k++].dataset.c=i})}else if(n!==openI){const d=doors.find(d=>+d.dataset.c===n);doors.forEach(x=>x.classList.remove('front'));d.classList.add('front');d.dataset.c=openI}openI=n;doors.forEach(d=>d.style.transform=`translateX(${d.dataset.c*47}px)`)}
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelector('.lang').classList.add('go')));
+function setLang(l){document.documentElement.lang=HL[l];document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=T[l][e.dataset.t]});document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));placeDoors(l);try{localStorage.setItem('supaowl-lang',l)}catch(e){}}
+let L0='en';try{L0=localStorage.getItem('supaowl-lang')||'en'}catch(e){}if(!T[L0])L0='en';setLang(L0);
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+// seigaiha waves: rows drawn top to bottom so each row overlaps the one above
+const sei=document.getElementById('sei');
+function waves(){const W=sei.clientWidth+40,H=sei.clientHeight;let h='<defs><g id="sc"><circle r="20" fill="#DFCFB5" stroke="#C9A062" stroke-width="1.6"/><circle r="15" fill="none" stroke="#C9A062" stroke-width="1.6"/><circle r="10" fill="none" stroke="#C9A062" stroke-width="1.6"/><circle r="5" fill="none" stroke="#C9A062" stroke-width="1.6"/></g></defs>';
+ for(let r=0,y=0;y<=H+20;r++,y+=10)for(let x=(r%2?20:0)-40;x<=W+40;x+=40)h+=`<use href="#sc" x="${x}" y="${y}"/>`;sei.innerHTML=h}
+const sro=new ResizeObserver(waves);sro.observe(sei);
+
+// moon window: shadows lean away from the cursor
+const hero=document.getElementById('top'),lays=[...document.querySelectorAll('.lay')];
+document.querySelectorAll('#deco .dfr').forEach(g=>{const o=g.dataset.o.split(' ');g.style.transformOrigin=`${o[0]}px ${o[1]}px`;g.style.transformBox='view-box'});
+hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;for(const g of lays){const k=+g.dataset.k;g.style.transform=`translate(${(-x*k).toFixed(1)}px,${(-y*k*.7).toFixed(1)}px)`}});
+
+
+
+// lanterns: click or Enter to light, again to put out
+document.querySelectorAll('.lant').forEach(g=>{const t=()=>{const on=g.classList.toggle('off')===false;g.classList.toggle('lit',on);g.setAttribute('aria-pressed',on)};g.addEventListener('click',t);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
+
+// ===== origami owl «сова 1» — folding engine from «Оригами-сова — традиционные модели», unchanged geometry =====
+const svg=document.getElementById('owl'),PAPER=document.getElementById('paper'),CAP=document.getElementById('cap');
+const FRONT='#C9A062',BACK='#EADCC6',SHADE='#151515';
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const ease=u=>(1-Math.cos(Math.PI*u))/2;
+const mul=(A,B)=>[A[0]*B[0]+A[2]*B[1],A[1]*B[0]+A[3]*B[1],A[0]*B[2]+A[2]*B[3],A[1]*B[2]+A[3]*B[3],A[0]*B[4]+A[2]*B[5]+A[4],A[1]*B[4]+A[3]*B[5]+A[5]];
+const ap=(M,p)=>[M[0]*p[0]+M[2]*p[1]+M[4],M[1]*p[0]+M[3]*p[1]+M[5]];
+const inv=M=>{const d=M[0]*M[3]-M[1]*M[2];return[M[3]/d,-M[1]/d,-M[2]/d,M[0]/d,(M[2]*M[5]-M[3]*M[4])/d,(M[1]*M[4]-M[0]*M[5])/d]};
+const sideOf=(p,a,b)=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]);
+const areaOf=P=>P.reduce((s,p,i)=>{const q=P[(i+1)%P.length];return s+p[0]*q[1]-q[0]*p[1]},0)/2;
+function clipP(P,a,b,k){if(!P)return null;const o=[];for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length],sp=sideOf(p,a,b),sq=sideOf(q,a,b);if(sp*k>=0)o.push(p);if(sp*sq<0){const t=sp/(sp-sq);o.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t])}}return o.length>=3&&Math.abs(areaOf(o))>.5?o:null}
+function foldM(a,b,th){const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,c=Math.cos(th),k=1-c,qn=a[0]*nx+a[1]*ny;return[1-k*nx*nx,-k*nx*ny,-k*nx*ny,1-k*ny*ny,k*qn*nx,k*qn*ny]}
+function aff3(s,d){const ux=s[1][0]-s[0][0],uy=s[1][1]-s[0][1],vx=s[2][0]-s[0][0],vy=s[2][1]-s[0][1],dux=d[1][0]-d[0][0],duy=d[1][1]-d[0][1],dvx=d[2][0]-d[0][0],dvy=d[2][1]-d[0][1],D=ux*vy-vx*uy,a=(dux*vy-dvx*uy)/D,c=(dvx*ux-dux*vx)/D,b=(duy*vy-dvy*uy)/D,e=(dvy*ux-duy*vx)/D;return[a,b,c,e,d[0][0]-a*s[0][0]-c*s[0][1],d[0][1]-b*s[0][0]-e*s[0][1]]}
+function rotM(p,deg){const r=deg*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return[c,s,-s,c,p[0]-p[0]*c+p[1]*s,p[1]-p[0]*s-p[1]*c]}
+const I=[1,0,0,1,0,0];
+const curM=f=>f.ch.reduce((M,t)=>mul(t.F(t.run.e),M),I),endM=f=>f.ch.reduce((M,t)=>mul(t.F(1),M),I);
+const curZ=f=>{let z=f.z;for(const q of f.zs){if(q.run.e>=.5)z=q.z1;else{z=q.z0;break}}return z},endZ=f=>f.zs.length?f.zs[f.zs.length-1].z1:f.z;
+class Paper{
+ constructor(poly){this.faces=[{p:poly,ch:[],zs:[],tags:new Set(),z:0,sh:0}];this.extra=null;this.textOp=1;this.last=0}
+ pick(f,st){return(!st.only||st.only.some(t=>f.tags.has(t)))&&(!st.excl||!st.excl.some(t=>f.tags.has(t)))}
+ split(st,isRot,T){const nf=[],mv=[],k=isRot?0:(sideOf(st.ref,st.a,st.b)>0?1:-1),side=([c1,c2,cr])=>[c1,c2,sideOf(cr,c1,c2)>0?1:-1],cuts=(st.cut||[]).map(side),holds=(st.hold||[]).map(side);
+  const kid=(f,poly,Mi,tags)=>({p:poly.map(q=>ap(Mi,q)),ch:[...f.ch],zs:[...f.zs],tags,z:f.z,zprev:f.zprev,sh:f.sh});
+  for(const f of this.faces){if(!this.pick(f,st)){nf.push(f);continue}
+   const E=endM(f),cur=f.p.map(q=>ap(E,q)),Mi=inv(E),stay=[];let m=cur;
+   if(!isRot){stay.push(clipP(cur,st.a,st.b,-k));m=clipP(cur,st.a,st.b,k)}
+   for(const[c1,c2,kc] of cuts){if(!m)break;stay.push(clipP(m,c1,c2,-kc));m=clipP(m,c1,c2,kc)}
+   let parts=m?[m]:[],held=null;if(m&&holds.length){parts=[];let h=m;for(const[c1,c2,kc] of holds){if(!h)break;const o=clipP(h,c1,c2,-kc);if(o)parts.push(o);h=clipP(h,c1,c2,kc)}held=h}
+   const keep=stay.filter(Boolean);if(!parts.length&&!held&&keep.length===1){nf.push(f);continue}
+   for(const s of keep)nf.push(kid(f,s,Mi,new Set(f.tags)));
+   if(held){const t=new Set(f.tags);t.add(st.holdTag);nf.push(kid(f,held,Mi,t))}
+   for(const s of parts){const t=new Set(f.tags);if(st.tag)t.add(st.tag);const g=kid(f,s,Mi,t);g.zprev=endZ(f);g.ch.push(T);nf.push(g);mv.push(g)}}
+  this.faces=nf;return mv}
+ order(mv,kind,run){if(!mv.length)return;const zs=this.faces.map(endZ),zmin=Math.min(...zs),zmax=Math.max(...zs),mz=mv.map(endZ),lo=Math.min(...mz),hi=Math.max(...mz);
+  for(const f of mv){const z=endZ(f);f.zs.push({run,z0:z,z1:kind==='rot'?zmin-1-(hi-z):kind==='behind'?zmin-1-(z-lo):zmax+1+(hi-z)})}}
+ begin(st,run){const subs=st.pair||[st],all=[];
+  for(const s of subs){
+   if(s.u){for(const f of this.faces)if(f.tags.has(s.u)){f.tags.delete(s.u);f.ch=[...f.ch,{run,F:e=>foldM(s.a,s.b,e*Math.PI)}];f.zs=[...f.zs,{run,z0:endZ(f),z1:f.zprev??endZ(f)}]}continue}
+   const T=s.rot?{run,F:e=>rotM(s.rot.pivot,e*s.rot.ang)}:{run,F:e=>foldM(s.a,s.b,e*Math.PI)};
+   all.push(...this.split(s,!!s.rot,T))}
+  const s0=subs[0];this.order(all,s0.rot?'rot':s0.behind?'behind':'valley',run)}
+ bake(){for(const f of this.faces){const M=curM(f);f.ch=[{run:{e:1},F:()=>M}];f.z=curZ(f);f.zs=[]}}
+ bbox(){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const f of this.faces){const M=curM(f);for(const q of f.p){const[x,y]=ap(M,q);x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}}return[x0,y0,x1,y1]}
+ render(now){const dt=this.last?Math.min(.1,(now-this.last)/1000):1;this.last=now;
+  const L=this.faces.map(f=>({f,z:curZ(f),M:this.extra?this.extra(f,curM(f)):curM(f)})).sort((a,b)=>a.z-b.z);
+  const lv=[...new Set(L.map(o=>o.z))].sort((a,b)=>b-a),rank=new Map(lv.map((z,i)=>[z,i]));let h='';
+  for(const{f,z,M}of L){const det=M[0]*M[3]-M[1]*M[2],front=det>0,c=front?FRONT:BACK,d='M'+f.p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+'Z';
+   const tgt=Math.min(.26,rank.get(z)*.035);f.sh+=(tgt-f.sh)*Math.min(1,dt/.09);
+   h+=`<g transform="matrix(${M.map(v=>v.toFixed(4)).join(' ')})"><path d="${d}" fill="${c}" stroke="${c}" stroke-width=".7" stroke-linejoin="round"/>`;
+   if(front&&this.textOp>.01){const id='t'+(Math.random()*1e9|0);h+=`<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})"><text x="200" y="200" transform="rotate(-14 200 200)" text-anchor="middle" dominant-baseline="central" opacity="${this.textOp.toFixed(2)}" style="font:700 96px 'Amatic SC',cursive;fill:#EADCC6">your idea</text></g>`}
+   const sh=f.sh+(1-Math.abs(det))*.35;if(sh>.01)h+=`<path d="${d}" fill="${SHADE}" opacity="${sh.toFixed(3)}"/>`;h+='</g>'}
+  PAPER.innerHTML=h}}
+const m=p=>[400-p[0],p[1]],mir=s=>{const o={...s};for(const k of['a','b','ref'])if(s[k])o[k]=m(s[k]);if(s.cut)o.cut=s.cut.map(c=>c.map(m));if(s.hold)o.hold=s.hold.map(c=>c.map(m));if(s.holdTag)o.holdTag=s.holdTag.replace(/L$/,'R');if(s.rot)o.rot={pivot:m(s.rot.pivot),ang:-s.rot.ang};if(s.tag)o.tag=s.tag.replace(/L$/,'R');if(s.only)o.only=s.only.map(t=>t.replace(/L$/,'R'));if(s.excl)o.excl=s.excl.map(t=>t.replace(/L$/,'R'));return o};
+const both=(s,t)=>({pair:[s,mir(s)],t});
+const DIAMOND=[[200,20],[380,200],[200,380],[20,200]];
+const BASE=[
+ {a:[200,-50],b:[200,450],ref:[30,200],tag:'c1'},{u:'c1',a:[200,-50],b:[200,450]},
+ both({a:[200,380],b:[94.5,125.5],ref:[25,200],tag:'KL'}),
+ both({a:[200,20],b:[125.4,200],ref:[100,130],tag:'UL'}),
+ {instant:true,...both({a:[199.9,125.4],b:[131.58,185.1],ref:[156.3,125.6],tag:'KpL',only:['KL'],excl:['UL']})}];
+const LEGCUT=[[0,338.6],[400,338.6],[200,100]],U=['UL','UR'];
+const HEAD=[
+ {a:[0,89.2],b:[400,89.2],ref:[200,25],tag:'P1',only:U},
+ {a:[0,110.3],b:[400,110.3],ref:[200,150],tag:'P2',only:['P1']},
+ {a:[0,115.7],b:[400,115.7],ref:[200,25],tag:'H',only:U}];
+const BACKTIP={a:[0,115.7],b:[400,115.7],ref:[200,25],tag:'E',excl:[...U,'KL','KR'],behind:true};
+const OWL={steps:[...BASE,
+   both({rot:{pivot:[138,230],ang:-140},tag:'WL',only:['KL'],excl:['UL'],cut:[LEGCUT],hold:[[[138,230],[166.8,245.15],[151.75,245.07]],[[150.46,260.06],[166.8,245.15],[151.75,245.07]]],holdTag:'GL'}),
+   both({a:[94.5,125.5],b:[200,380],ref:[151.75,245.07],tag:'G2L',only:['GL']}),
+   both({a:[120.59,149.43],b:[143.69,155.21],ref:[130,110],tag:'SL',only:['WL'],behind:true}),
+   ...HEAD,
+   {...BACKTIP,cut:[[[200,115.7],[166.3,101.3],[200,60]],[[200,115.7],[233.7,101.3],[200,60]]]},
+   both({a:[200,338.6],b:[179.55,356.15],ref:[199,378],tag:'FL',only:['KL'],excl:['WL','GL']})],
+ beat:[['WL',[138,230]],['WR',[262,230]]],
+ gus:[['G2L',[138,230],[150.46,260.06],[128.37,261.08]],['G2R',[262,230],[249.54,260.06],[271.63,261.08]]]};
+function fit(bb){const r=svg.getBoundingClientRect(),asp=r.width/Math.max(1,r.height),w=bb[2]-bb[0],h=bb[3]-bb[1],cx=(bb[0]+bb[2])/2,cy=(bb[1]+bb[3])/2;let W=w*1.18,H=h*1.18;if(W/H<asp)W=H*asp;else H=W/asp;return[cx-W/2,cy-H/2,W,H]}
+let cam=null;const setCam=c=>{cam=c;svg.setAttribute('viewBox',c.map(v=>v.toFixed(2)).join(' '))};
+const uni=(A,B)=>[Math.min(A[0],B[0]),Math.min(A[1],B[1]),Math.max(A[2],B[2]),Math.max(A[3],B[3])];
+const kindOf=st=>{const s=st.pair?st.pair[0]:st;if(s.u)return'unfold';if(s.rot)return'wings';if(['c1','KL','UL'].includes(s.tag))return'base';if(['P1','P2','H','E'].includes(s.tag))return'head';return'other'};
+const V={ov:.5,pause:0,dur:{unfold:216,base:294,wings:466,head:294,other:294}};
+function schedule(steps){let prevStart=0,prevDur=0;const out=[];
+ steps.forEach((st,i)=>{let start,dur;
+  if(st.instant){start=prevStart+prevDur;dur=0}else{dur=V.dur[kindOf(st)];start=i===0?0:(steps[i-1].instant?out[i-1].start:prevStart+prevDur*(1-V.ov)+V.pause)}
+  out.push({start,dur});prevStart=start;prevDur=st.instant?0:dur});
+ return{times:out,end:Math.max(...out.map(o=>o.start+o.dur))}}
+
+// ---- wing beats: a = flap angle function of time
+let P=null,flapId=0;
+function flap(amp,dur,cycles){const id=++flapId,t0=performance.now();return new Promise(res=>{(function f(now){if(id!==flapId)return res();const u=clamp((now-t0)/dur,0,1),a=Math.sin(u*Math.PI*2*cycles)*Math.sin(u*Math.PI)*amp;
+  P.extra=(fc,Mc)=>{for(const[tg,pv] of OWL.beat)if(fc.tags.has(tg))return mul(rotM(pv,tg.endsWith('L')?a:-a),Mc);for(const[tg,p0,p1,p2] of OWL.gus)if(fc.tags.has(tg))return mul(aff3([p0,p1,p2],[p0,p1,ap(rotM(p0,tg.endsWith('L')?a:-a),p2)]),Mc);return Mc};
+  P.render(now);if(u<1)requestAnimationFrame(f);else{P.extra=null;P.render(now);res()}})(t0)})}
+
+// ---- dry run: frames for the camera
+const dry=new Paper(DIAMOND),bbs=[dry.bbox()];for(const st of OWL.steps){const r={e:0};dry.begin(st,r);r.e=1;dry.bake();bbs.push(dry.bbox())}
+const wi=OWL.steps.findIndex(st=>kindOf(st)==='wings');let late=null;
+const owlBox=bbs[bbs.length-1];
+
+// ---- perch geometry: where the owl sits on the persimmon branch
+const branch=document.getElementById('branch'),perch=document.getElementById('perch');
+function target(){const iw=innerWidth,ih=innerHeight,W=Math.min(.94*iw,640),H=Math.min(.64*ih,620),left=(iw-W)/2,top=(ih-H)/2;
+ const k=Math.min(W/cam[2],H/cam[3]),ox=left+(W-cam[2]*k)/2,oy=top+(H-cam[3]*k)/2,
+  cx=ox+((owlBox[0]+owlBox[2])/2-cam[0])*k,by=oy+(owlBox[3]-cam[1])*k,oh=(owlBox[3]-owlBox[1])*k;
+ const br=branch.getBoundingClientRect(),bs=br.width/1125,px=br.left+600*bs,py=br.top+358*bs,s=210*bs/oh;
+ return{s,px,py,bs,tx:px-left-s*(cx-left),ty:py+5*bs-top-s*(by-top)}}
+const homeB=document.getElementById('home');
+const place=()=>{const t=target(),hh=220*t.bs,ww=hh*(owlBox[2]-owlBox[0])/(owlBox[3]-owlBox[1]);Object.assign(homeB.style,{left:t.px-ww/2+'px',top:t.py-hh+'px',width:ww+'px',height:hh+8+'px'});svg.style.transform=`translate(${t.tx.toFixed(1)}px,${t.ty.toFixed(1)}px) scale(${t.s.toFixed(4)})`};
+
+let skipped=false,flying=false;
+const skipB=document.getElementById('skip'),veil=document.getElementById('veil');
+async function fly(){if(flying)return;flying=true;skipB.classList.add('off');CAP.classList.add('gone');
+ document.body.classList.add('grown','ready');document.body.classList.remove('locked');
+ const t=target();
+ if(calm){place();veil.classList.add('off');document.body.classList.add('landed');return}
+ veil.classList.add('off');
+ // arc: up and slightly right first, then sweep down onto the branch from the right
+ const cx=.15*t.tx+.12*innerWidth,cy=Math.min(0,t.ty)-.08*innerHeight,kf=[];
+ for(let i=0;i<=24;i++){const u=i/24,e=ease(u),x=(1-e)*(1-e)*0+2*(1-e)*e*cx+e*e*t.tx,y=2*(1-e)*e*cy+e*e*t.ty,sc=1+(t.s-1)*(1-Math.pow(1-u,1.6));kf.push({transform:`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(4)})`})}
+ const D=1900,an=svg.animate(kf,{duration:D,easing:'linear',fill:'forwards'});
+ flap(15,D,4.5);await an.finished;place();an.cancel();
+ document.body.classList.add('landed');
+ // landing: the branch dips under the owl's weight, the fruit swings
+ 
+ const dip=3.4/t.s;svg.animate([{transform:'translateY(0)'},{transform:`translateY(${dip}px)`},{transform:`translateY(${-dip*.35}px)`},{transform:'translateY(0)'}],{duration:1300,easing:'ease-out',composite:'add'});
+ document.querySelectorAll('#br .fr').forEach((g,i)=>{const o=g.dataset.o.split(' ');g.style.transformOrigin=`${o[0]}px ${o[1]}px`;g.animate([{transform:'rotate(0)'},{transform:'rotate(7deg)'},{transform:'rotate(-4deg)'},{transform:'rotate(2deg)'},{transform:'rotate(0)'}],{duration:1800,delay:i*70,easing:'ease-out'})});
+ // life on the branch: a small wing stretch now and then
+ setInterval(()=>{if(!document.hidden)flap(6,1600,1)},7000)}
+addEventListener('resize',()=>{if(document.body.classList.contains('landed'))place()});
+document.getElementById('home').onclick=()=>{scrollTo({top:0,behavior:'smooth'});flap(10,1400,2)};
+document.getElementById('home').onmouseenter=()=>flap(7,1200,1);
+
+function finishNow(){P=new Paper(DIAMOND);OWL.steps.forEach(st=>{const r={e:0};P.begin(st,r);r.e=1});P.bake();P.textOp=0;setCam(late||fit(bbs[bbs.length-1]));P.render(performance.now())}
+skipB.onclick=()=>{if(flying)return;skipped=true;flapId++;finishNow();fly()};
+
+async function intro(){P=new Paper(DIAMOND);setCam(fit(bbs[0]));late=fit(bbs.slice(wi).reduce(uni));P.render(performance.now());
+ try{await Promise.race([Promise.all([document.fonts.load("700 96px 'Amatic SC'"),document.fonts.load("400 66px Megrim")]),wait(2500)])}catch(e){}
+ if(skipped)return;P.render(performance.now());
+ if(calm){finishNow();CAP.classList.add('show');fly();return}
+ const{times,end}=schedule(OWL.steps),runs=OWL.steps.map(()=>({e:0,begun:false})),vis=OWL.steps.map((s,i)=>i).filter(i=>!OWL.steps[i].instant),textOff=times[vis[4]].start;
+ await wait(900);if(skipped)return;
+ const t0=performance.now();
+ await new Promise(res=>{const tick=now=>{if(skipped)return res();const t=now-t0;let lead=-1;
+   OWL.steps.forEach((st,i)=>{const Tm=times[i],r=runs[i];if(t>=Tm.start&&!r.begun){P.begin(st,r);r.begun=true}if(r.begun){r.e=Tm.dur?ease(clamp((t-Tm.start)/Tm.dur,0,1)):1;if(!st.instant&&t>=Tm.start)lead=i}});
+   P.textOp=t<textOff?1:0;
+   const tg=lead<0?fit(bbs[0]):lead>=wi?late:fit(uni(bbs[lead],bbs[lead+1])),k=1-Math.exp(-(1/60)/.16);setCam(cam.map((v,j)=>v+(tg[j]-v)*k));
+   P.render(now);t<end?requestAnimationFrame(tick):res()};requestAnimationFrame(tick)});
+ if(skipped)return;P.bake();P.textOp=0;setCam(late);P.render(performance.now());
+ CAP.classList.add('show');await flap(7,1100,1);if(skipped)return;await wait(500);if(skipped)return;fly()}
+intro();
+}
+</script>
+</body></html>
