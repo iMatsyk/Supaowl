@@ -88,14 +88,14 @@ body.ready .rv{opacity:1;transform:none}
 .waves svg{width:calc(100% + 80px);height:100%;display:block;animation:drift 14s linear infinite}
 @keyframes drift{to{transform:translateX(-40px)}}
 :root{--sw:min(48vw,calc((100svh - 208px)*.7518));--tw:min(56vw,calc((100svh - 104px)*.7518))}
-@media(min-width:901px){.nav{right:calc(var(--tw)*.41)}.scene .win{translate:calc(var(--tw)*-.396) calc(var(--tw)*.027)}}@media(min-width:901px) and (max-width:1300px){.scene .win{translate:calc(var(--tw)*-.2) calc(var(--tw)*.027)}}@media(min-width:901px) and (max-width:1200px){.scene .win{translate:calc(var(--tw)*.04) calc(var(--tw)*.04)}}
+
 .scene{position:absolute;z-index:1;right:0;bottom:clamp(70px,11vh,110px);width:var(--tw);aspect-ratio:736/979}
 .scene .tree{position:absolute;inset:0;width:100%;height:100%;display:block}
 .scene .lan{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .scene .win{position:absolute;left:calc(var(--tw)*.23 - var(--sw)*.56);bottom:2%;width:calc(var(--sw)*.56);max-width:none}
 .poster{max-width:max(420px,calc(100vw - var(--tw)*1.166 - var(--sw)*.56 - max(5vw,16px)*2 - 24px))!important;margin:0!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important}
 .name{padding-top:0!important}.name h1,.name .lead{font-family:Forum,serif!important;font-weight:400!important}.name h1{letter-spacing:0}.name .sub,.name .body{font-family:Inter,system-ui,sans-serif!important}.name h1{font-size:clamp(52px,6.6vw,124px)!important}
-@media(max-width:900px){.scene{position:relative;right:auto;bottom:auto;width:min(100%,460px);margin:0 auto 28px}.scene .win{left:-2%;width:50%}.scene{width:min(100%,460px)!important}.poster{max-width:none!important}}
+@media(max-width:1000px){.scene{position:relative;right:auto;bottom:auto;width:min(100%,460px);margin:0 auto 28px}.scene .win{left:-2%;width:50%}.scene{width:min(100%,460px)!important}.poster{max-width:none!important}}
 .lant{animation:swing 5.5s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .lant{pointer-events:auto;cursor:pointer;outline:none}
 .halo{transition:opacity 2s}.lant:not(.off) .halo{animation:hglow 8s ease-in-out infinite}@keyframes hglow{0%,100%{opacity:.85}13%{opacity:1}24%{opacity:.7}39%{opacity:.92}51%{opacity:.62}64%{opacity:.95}78%{opacity:.75}90%{opacity:1}}
@@ -111,7 +111,7 @@ body.ready .rv{opacity:1;transform:none}
 #bpose{transform-box:view-box;transform-origin:250px 258px;animation:peck 8s ease-in-out infinite}
 @keyframes hop{0%,100%{transform:none}50%{transform:translateY(-1.5px) scaleY(1.03)}}
 @keyframes peck{0%,18%,34%,58%,66%,100%{transform:none}21%,25%,29%{transform:rotate(11deg)}23%,27%,31%{transform:rotate(6deg)}61%,64%{transform:rotate(-14deg)}}
-@media(max-width:900px){.hero{padding-top:170px}.poster{grid-template-columns:auto minmax(0,1fr)}.name{grid-column:1/-1;padding-top:0}.win{max-width:420px}}
+@media(max-width:1000px){.hero{padding-top:170px}.poster{grid-template-columns:auto minmax(0,1fr)}.name{grid-column:1/-1;padding-top:0}.win{max-width:420px}}
 @media(max-width:600px){.hero{padding-top:140px}.poster{grid-template-columns:minmax(0,1fr)}.tate{writing-mode:horizontal-tb;flex-direction:row;margin-top:0;letter-spacing:.2em;justify-content:center;font-size:17px}.win{max-width:330px}}
 </style>
 <header class="band hero" id="top">
@@ -153,6 +153,24 @@ body.ready .rv{opacity:1;transform:none}
  </div></div></section>
 <section class="band next" id="dalje"><p data-t="next"></p><small data-t="nexts"></small></section>
 
+<style>
+/* stage layout: the first screen is one composition that scales with the window width (reference 2560 wide) */
+@media(min-width:1001px){
+:root{--tw:35.7vw;--wvh:clamp(64px,4.3vw,110px);--bw:max(260px,18.75vw)}
+.hero{min-height:0!important;height:calc(47.27vw + var(--wvh));padding:0!important;display:block!important}
+.scene{position:absolute!important;right:0!important;bottom:var(--wvh)!important;width:var(--tw)!important;margin:0!important}
+.scene .win{left:-67.8%!important;bottom:0!important;width:51.2%!important;max-width:none!important;translate:none!important}
+.poster{position:absolute!important;left:5vw;top:0;height:47.27vw;width:33vw;max-width:none!important;margin:0!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:1.6vw!important}
+.tate{align-self:start!important;margin-top:calc(var(--bw)*.5)!important;font-size:clamp(16px,.95vw,26px)!important}
+.name h1{font-size:clamp(44px,4.84vw,124px)!important}
+.name .lead{font-size:clamp(19px,1.25vw,32px)!important}
+.name .body{font-size:clamp(14px,.7vw,18px)!important;max-width:46ch!important}
+.waves{position:absolute!important;left:0;right:0;bottom:0;height:var(--wvh)!important;margin:0!important}
+.nav{right:calc(var(--tw)*.41)}
+#branch{width:var(--bw)!important;height:auto!important;aspect-ratio:1125/679;top:calc(var(--bw)*-.104)!important}
+}
+@media(min-width:601px) and (max-width:1000px){.hero{padding-top:250px!important}.poster{grid-template-columns:minmax(0,1fr)!important}.tate{writing-mode:horizontal-tb!important;flex-direction:row!important;margin-top:0!important;letter-spacing:.2em;justify-content:flex-start;font-size:18px}.scene{width:min(72%,540px)!important}}
+</style>
 <script>
 {
 const T={
