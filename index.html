@@ -358,4 +358,10 @@ async function intro(){P=new Paper(DIAMOND);setCam(fit(bbs[0]));late=fit(bbs.sli
 intro();
 }
 </script>
+
+<script>
+(()=>{const lead=document.querySelector('.name .lead'),body=document.querySelector('.name .body');if(!lead||!body)return;
+ const fit=()=>{if(innerWidth>600){body.style.maxWidth='';return}const r=document.createRange();r.selectNodeContents(lead);let w=0;for(const q of r.getClientRects())w=Math.max(w,q.width);if(w)body.style.maxWidth=Math.ceil(w)+'px'};
+ fit();addEventListener('resize',fit);new MutationObserver(fit).observe(lead,{childList:true,characterData:true,subtree:true});document.fonts&&document.fonts.ready.then(fit)})();
+</script>
 </body></html>
