@@ -155,21 +155,22 @@ body.ready .rv{opacity:1;transform:none}
 
 <style>
 /* stage layout: the first screen is one composition that scales with the window width (reference 2560 wide) */
-@media(min-width:1001px){
-:root{--tw:35.7vw;--wvh:clamp(64px,4.3vw,110px);--bw:max(260px,18.75vw)}
-.hero{min-height:0!important;height:calc(47.27vw + var(--wvh));padding:0!important;display:block!important}
+@media(min-width:801px){
+:root{--t:0;--tw:calc(35.7vw + var(--t)*14.3vw);--sh:calc(var(--tw)/.7518);--wvh:clamp(60px,4.3vw,110px);--bw:max(260px,18.75vw)}
+.hero{min-height:0!important;height:calc(var(--sh) + var(--wvh));padding:0!important;display:block!important}
 .scene{position:absolute!important;right:0!important;bottom:var(--wvh)!important;width:var(--tw)!important;margin:0!important}
-.scene .win{left:-67.8%!important;bottom:0!important;width:51.2%!important;max-width:none!important;translate:none!important}
-.poster{position:absolute!important;left:5vw;top:0;height:47.27vw;width:33vw;max-width:none!important;margin:0!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:1.6vw!important}
-.tate{align-self:start!important;margin-top:calc(var(--bw)*.5)!important;font-size:clamp(16px,.95vw,26px)!important}
-.name h1{font-size:clamp(44px,4.84vw,124px)!important}
+.scene .win{left:calc(-67.8% + var(--t)*63.8%)!important;bottom:0!important;width:calc(51.2% + var(--t)*.8%)!important;max-width:none!important;translate:none!important}
+.poster{position:absolute!important;left:5vw;top:calc(var(--t)*150px);bottom:var(--wvh);width:calc(100vw - var(--tw)*(1.678 - .638*var(--t)) - 7vw);max-width:none!important;margin:0!important;display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:clamp(14px,1.6vw,40px)!important}
+.tate{align-self:start!important;margin-top:calc(var(--bw)*.5*(1 - var(--t)) + 16px*var(--t))!important;writing-mode:vertical-rl!important;flex-direction:row!important;font-size:clamp(16px,.95vw,26px)!important}
+.name{grid-column:auto!important}
+.name h1{font-size:clamp(40px,4.84vw,124px)!important}
 .name .lead{font-size:clamp(19px,1.25vw,32px)!important}
 .name .body{font-size:clamp(14px,.7vw,18px)!important;max-width:46ch!important}
 .waves{position:absolute!important;left:0;right:0;bottom:0;height:var(--wvh)!important;margin:0!important}
 .nav{right:calc(var(--tw)*.41)}
 #branch{width:var(--bw)!important;height:auto!important;aspect-ratio:1125/679;top:calc(var(--bw)*-.104)!important}
 }
-@media(min-width:601px) and (max-width:1000px){.hero{padding-top:250px!important}.poster{grid-template-columns:minmax(0,1fr)!important}.tate{writing-mode:horizontal-tb!important;flex-direction:row!important;margin-top:0!important;letter-spacing:.2em;justify-content:flex-start;font-size:18px}.scene{width:min(72%,540px)!important}}
+@media(max-width:800px){.scene{margin:0 calc(-1*max(5vw,16px)) 28px auto!important;width:min(88%,520px)!important}.poster{grid-template-columns:minmax(0,1fr)!important}.name{grid-column:auto!important}.tate{writing-mode:horizontal-tb!important;flex-direction:row!important;margin-top:0!important;letter-spacing:.2em;justify-content:flex-start;font-size:17px}.hero{padding-top:150px!important}}
 </style>
 <script>
 {
@@ -198,6 +199,9 @@ hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clie
 
 
 
+
+// layout blend: 0 on wide screens, 1 at 1100px and below
+{const setT=()=>document.documentElement.style.setProperty('--t',Math.min(1,Math.max(0,(1600-innerWidth)/500)).toFixed(3));setT();addEventListener('resize',setT)}
 // lanterns: click or Enter to light, again to put out
 document.querySelectorAll('.lant').forEach(g=>{const t=()=>{const on=g.classList.toggle('off')===false;g.classList.toggle('lit',on);g.setAttribute('aria-pressed',on)};g.addEventListener('click',t);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}})});
 
