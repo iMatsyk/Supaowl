@@ -1063,12 +1063,12 @@ html.inbuilder #gcue,html.inbuilder #idea,html.nearbuilder #gcue{visibility:hidd
  const EA=.62,EZ=.24,NX=.262; // NX: where the constructor is on its own again, its first tile already on the way out; the ends, in window heights, over which the movement gathers and gives up its speed
  let P=null,Pk='';
  const run_=(x,X,a,b)=>{const I=u=>u*u*u-u*u*u*u/2,v=1/(X-a/2-b/2);if(x<=0)return 0;if(x>=X)return 1;let r=a*I(Math.min(1,x/a));if(x>a)r+=Math.min(x,X-b)-a;if(x>X-b)r+=b*(.5-I(1-(x-X+b)/b));return r*v};
- function path(){const b=window.__hallFrame&&__hallFrame(),z=Zs(),hb=HH(),goal=W&&W.__goal?W.__ownAt(NX):{x:960,y:420,z:1,h:4.6},key=[b&&b.k,b&&b.x,b&&b.y,innerWidth,hb,z.zoom,goal.x,goal.y,goal.h,range,start].join();if(!b)return null;if(P&&Pk===key)return P;Pk=key;
-  const w=b.w,h=b.h,X=z.zoom,k0=b.k,k1=hb/(5.2137*(goal.h+goal.z-RL)),c0=[(w/2-b.x)/k0,(h/2-b.y)/k0],c1=[goal.x,goal.y+DY+(h-hb)/2/k1],A=EA*innerHeight,Bz=EZ*innerHeight;
+ function path(){const b=window.__hallFrame&&__hallFrame(),z=Zs(),hb=HH(),fw=fr.clientWidth||innerWidth,goal=W&&W.__goal?W.__ownAt(NX):{x:960,y:420,z:1,h:4.6},key=[b&&b.k,b&&b.x,b&&b.y,innerWidth,fw,hb,z.zoom,goal.x,goal.y,goal.h,range,start].join();if(!b)return null;if(P&&Pk===key)return P;Pk=key;
+  const w=b.w,h=b.h,X=z.zoom,k0=b.k,k1=hb/(5.2137*(goal.h+goal.z-RL)),c0=[(w/2-b.x)/k0,(h/2-b.y)/k0],c1=[goal.x+(w-fw)/2/k1,goal.y+DY+(h-hb)/2/k1],A=EA*innerHeight,Bz=EZ*innerHeight;
   const cam=s=>{const e=run_(s,X,A,Bz),k=k0*Math.pow(k1/k0,e),u=(1/k-1/k1)/(1/k0-1/k1);return{k,x:c1[0]+(c0[0]-c1[0])*u,y:c1[1]+(c0[1]-c1[1])*u-300*u*Math.pow(1-u,3),e}};
   // the hand-over ends where the frame holds nothing but glass, or a little before the drawing would run out of dots
   let s1=X*.6;for(let i=1;i<=240;i++){const s=X*i/240,c=cam(s),dx=w/2/c.k+Math.abs(c.x-960),dy=600-c.y+h/2/c.k;if(Math.hypot(dx,dy)<369&&c.y+h/2/c.k<601){s1=s;break}}
-  const s0=s1-.26*innerHeight,per=range?.905/D_:0,pw=per?Math.max(1.6,per*(X-s1)/(NX-.08)):3;return P={X,z1:goal.z,cam,s0,s1,pw,hb,h}}
+  const s0=s1-.26*innerHeight,per=range?.905/D_:0,pw=per?Math.max(1.6,per*(X-s1)/(NX-.08)):3;return P={X,z1:goal.z,cam,s0,s1,pw,hb,h,w,fw}}
  let D_=1,pos=null,pt=0,pr=0,vv=0,fed='';
  const RL=.48,DY=.43;
  function step(now){if(now===pt)return;const dt=Math.min(.05,Math.max(0,(now-pt)/1000))||.016;pt=now;const y=scrollY,d=y-(pos===null?y:pos);
@@ -1079,13 +1079,13 @@ html.inbuilder #gcue,html.inbuilder #idea,html.nearbuilder #gcue{visibility:hidd
   if(!born&&y>F-innerHeight*3)born_();
   const s=y-Z0,c=p&&s>0?p.cam(Math.min(s,p.X)):null;
   // the hall's side
-  const key=c?s.toFixed(2)+'|'+p.X+'|'+p.hb:'';if(key!==fed){fed=key;window.__hallCam=c;window.__garden&&__garden.wake&&__garden.wake()}
+  const key=c?s.toFixed(2)+'|'+p.X+'|'+p.hb+'|'+p.fw:'';if(key!==fed){fed=key;window.__hallCam=c;window.__garden&&__garden.wake&&__garden.wake()}
   const go_=ready&&p&&W.__goal,op=go_&&s>p.s0?ss((s-p.s0)/(p.s1-p.s0)):0;
   window.__glassCalm=!!(p&&s>p.s0-innerHeight*.45);
   // the constructor's side: the same frame, on a page place of its own
   let n=.08,i=start;if(p&&s>p.s1){n=s<p.X?.08+(NX-.08)*Math.pow((s-p.s1)/(p.X-p.s1),p.pw):NX+(y-R)*.905/D_;i=n/.905*D_;n=Math.min(.905,n)}
   if(go_&&(op>0||warm_)){const q=c||p.cam(p.s0),zc=s<p.X?p.hb/(q.k*5.2137)+RL:0,t=s<p.X?ss((Math.max(s,p.s1)-p.s1)/(p.X-p.s1)):1;
-   const N=[n,s<p.X?q.k:0,s<p.X?q.x:0,s<p.X?q.y:0].join();if(N!==last_){last_=N;W.__drv={v:++vv,n,par:t,cam:s<p.X?{x:q.x,y:q.y-DY-(p.h-p.hb)/2/q.k,z:p.z1*t,h:zc-p.z1*t}:null}}if(warm_)warm_--}
+   const N=[n,s<p.X?q.k:0,s<p.X?q.x:0,s<p.X?q.y:0].join();if(N!==last_){last_=N;W.__drv={v:++vv,n,par:t,cam:s<p.X?{x:q.x-(p.w-p.fw)/2/q.k,y:q.y-DY-(p.h-p.hb)/2/q.k,z:p.z1*t,h:zc-p.z1*t}:null}}if(warm_)warm_--}
   const ii=Math.round(i);if(W&&ii!==lastIn){lastIn=ii;W.scrollTo({top:ii,behavior:'instant'})}
   fr.classList.toggle('near',y>F-innerHeight);root.classList.toggle('nearbuilder',y>F);
   if(op!==lastOp){lastOp=op;fr.style.opacity=op.toFixed(3);fr.classList.toggle('on',op>.999);root.classList.toggle('inbuilder',op>.999);window.__hallCovered=op>.999;if(op<=.999&&window.__garden&&__garden.wake)__garden.wake()}
