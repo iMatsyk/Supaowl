@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light"><head>
 <meta name="color-scheme" content="light"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <title>Supaowl · Web design</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="script" href="garden/lite_a.js"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Megrim&family=Cormorant+Garamond:wght@500;600&family=Shippori+Mincho:wght@500;700&family=Jost:wght@400;500&family=Marcellus+SC&family=Forum&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE quiet, crafted, poetic — a studio card, not an ad
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--acc);ou
 // Supaowl + constructor: the hall gets extra scroll at its end. First it simply stays (everything in it works),
 // then the site itself slowly moves in on the glass mosaic, still alive, and only when the mosaic fills the screen
 // the constructor takes over. Shares of the window height.
-window.__hallZones=()=>{const h=innerHeight;return{stay:Math.round(h*.8),zoom:Math.round(h*3.7),fade:0}};
+window.__hallZones=()=>{const h=innerHeight;return{stay:Math.round(h*.56),zoom:Math.round(h*2.85),fade:0}};
 window.__hallExtra=()=>{const z=__hallZones();return z.stay+z.zoom+z.fade};
 window.__hallZoom=0;
 </script>
@@ -397,7 +397,7 @@ async function intro(){P=new Paper(DIAMOND);setCam(fit(bbs[0]));late=fit(bbs.sli
  const{times,end}=schedule(OWL.steps),runs=OWL.steps.map(()=>({e:0,begun:false})),vis=OWL.steps.map((s,i)=>i).filter(i=>!OWL.steps[i].instant),textOff=times[vis[4]].start;
  await wait(900);if(skipped)return;
  const t0=performance.now();
- await new Promise(res=>{const tick=now=>{if(skipped)return res();const t=now-t0;let lead=-1;
+ await new Promise(res=>{const tick=now=>{if(skipped)return res();const t=(now-t0)*end/(end+1500);let lead=-1;
    OWL.steps.forEach((st,i)=>{const Tm=times[i],r=runs[i];if(t>=Tm.start&&!r.begun){P.begin(st,r);r.begun=true}if(r.begun){r.e=Tm.dur?ease(clamp((t-Tm.start)/Tm.dur,0,1)):1;if(!st.instant&&t>=Tm.start)lead=i}});
    P.textOp=t<textOff?1:0;
    const tg=lead<0?fit(bbs[0]):lead>=wi?late:fit(uni(bbs[lead],bbs[lead+1])),k=1-Math.exp(-(1/60)/.16);setCam(cam.map((v,j)=>v+(tg[j]-v)*k));
@@ -626,13 +626,12 @@ function init(){gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,an
  for(const u of['r','q','R','K','L','I','M','kind','t','rev','oct','wind','al','edge','bk','cut','lod','tl','cb','dr','sw','sx','sy','cyf','gw','wat','hot','hz','shp','hr','Z','H','vg','fl','O','SR','SQ','BR','BT'])un[u]=gl.getUniformLocation(pr,u[0]==='S'||u==='dr'?u+'[0]':u);gl.uniform1i(un.I,0);gl.uniform1i(un.M,1);gl.uniform1i(un.O,2);gl.uniform1i(un.H,3);gl.uniform1i(un.Z,4);
  {const m=sh(gl.FRAGMENT_SHADER,FM_);if(!m)return false;pm2=gl.createProgram();gl.attachShader(pm2,a);gl.attachShader(pm2,m);gl.bindAttribLocation(pm2,l,'a');gl.linkProgram(pm2);if(!gl.getProgramParameter(pm2,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(pm2));return false}for(const u of['r','q','R','K','L','I','D','S','CD','C','P','E','H','W','L2','N','kind','al','rev','sh','cy','J','FB','GL','GF','FT'])um[u]=gl.getUniformLocation(pm2,['D','S','CD','C','P','FT'].includes(u)?u+'[0]':u);{const m=sh(gl.FRAGMENT_SHADER,FL3);if(m){pm3=gl.createProgram();gl.attachShader(pm3,a);gl.attachShader(pm3,m);gl.bindAttribLocation(pm3,l,'a');gl.linkProgram(pm3);if(gl.getProgramParameter(pm3,gl.LINK_STATUS)){for(const u of['r','q','R','K','L','I','sw','sx','sy','D','S','al','gw','vg'])ul[u]=gl.getUniformLocation(pm3,u);gl.useProgram(pm3);gl.uniform1i(ul.I,0)}else{console.warn(gl.getProgramInfoLog(pm3));pm3=null}}}if(typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext){const m=sh(gl.FRAGMENT_SHADER,FR);if(m){pm4=gl.createProgram();gl.attachShader(pm4,a);gl.attachShader(pm4,m);gl.bindAttribLocation(pm4,l,'a');gl.linkProgram(pm4);if(gl.getProgramParameter(pm4,gl.LINK_STATUS)){for(const u of['r','q','R','K','L','I','al','lod','cut','vg','cb','fast','shp'])ur[u]=gl.getUniformLocation(pm4,u);ur.b=gl.getUniformLocation(pm4,'b[0]');ur.e=gl.getUniformLocation(pm4,'e[0]');gl.useProgram(pm4);gl.uniform1i(ur.I,0)}else{console.warn(gl.getProgramInfoLog(pm4));pm4=null}}}gl.useProgram(pm2);gl.uniform1i(um.I,0);gl.uniform1i(um.J,2);gl.useProgram(pr)}gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);return true}
 const PH=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<700;
-async function tex(name,src,raw){const i=new Image();i.src=src;await i.decode();const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!raw);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,raw?gl.NONE:gl.BROWSER_DEFAULT_WEBGL);let i_=i;if(PH&&['fly','up','uq','wing'].includes(name)){i_=document.createElement('canvas');i_.width=i.naturalWidth>>1;i_.height=i.naturalHeight>>1;i_.getContext('2d').drawImage(i,0,0,i_.width,i_.height)}gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i_);
- const g2=!raw&&typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;if(g2)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,g2?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);tx[name]={x,w:i.naturalWidth,h:i.naturalHeight};if(['owl','lv','fr','fg'].includes(name))mask(name,i)}
+async function tex(name,src,raw,W_,H_){const i=new Image();i.src=src;await i.decode();const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,x);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,!raw);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,raw?gl.NONE:gl.BROWSER_DEFAULT_WEBGL);let i_=i;if(PH&&!W_&&['fly','up','uq','wing'].includes(name)){i_=document.createElement('canvas');i_.width=i.naturalWidth>>1;i_.height=i.naturalHeight>>1;i_.getContext('2d').drawImage(i,0,0,i_.width,i_.height)}gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,i_);
+ const g2=!raw&&typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext;if(g2)gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,g2?gl.LINEAR_MIPMAP_LINEAR:gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);tx[name]={x,w:W_||i.naturalWidth,h:H_||i.naturalHeight};if(['owl','lv','fr','fg'].includes(name))mask(name,i,tx[name].w,tx[name].h)}
 // the sheet's outline at a quarter of its size, to know what exactly was touched
-const MK={};function mask(n,i){try{const w=Math.ceil(i.naturalWidth/4),h=Math.ceil(i.naturalHeight/4),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,w,h);const d=x.getImageData(0,0,w,h).data,a=new Uint8Array(w*h);for(let j=0;j<a.length;j++)a[j]=d[j*4+3];MK[n]={a,w,h,W:i.naturalWidth,H:i.naturalHeight}}catch(e){console.warn('mask',n,e)}}
+const MK={};function mask(n,i,W_,H_){try{const w=Math.ceil(W_/4),h=Math.ceil(H_/4),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(i,0,0,w,h);const d=x.getImageData(0,0,w,h).data,a=new Uint8Array(w*h);for(let j=0;j<a.length;j++)a[j]=d[j*4+3];MK[n]={a,w,h,W:W_,H:H_}}catch(e){console.warn('mask',n,e)}}
 const inSpr=(n,a,p,X,Y)=>{const m=MK[n],u=(X-p[0])/p[2],v=(Y-p[1])/p[3];if(!m||u<0||v<0||u>=1||v>=1)return 0;const i=Math.min(m.w-1,((a?a[0]+u*a[2]:u*m.W)/4)|0),j=Math.min(m.h-1,((a?a[1]+v*a[3]:v*m.H)/4)|0);return m.a[j*m.w+i]};
-function load(){if(loading)return loading;loading=(async()=>{if(!gl&&!init()){dead=1;layout();throw 0}if(!window.__gardenAssets)await new Promise((ok,no)=>{const x=document.createElement('script');x.src='garden/assets.js';x.onload=ok;x.onerror=no;document.head.appendChild(x)});const D=window.__gardenAssets;for(const n of['win','fg','bg','mid','midb','fr','lv','mask','bird','owl','flow','fly'])if(!tx[n]){await tex(n,D.img[n],n==='flow');D.img[n]=null};wind0();ready=1;wake();wings()})();loading.catch(e=>{console.warn('garden',e);loading=0;if(!dead)setTimeout(()=>load().catch(()=>{}),Math.min(15000,1500*++tries))});return loading}
-let wq=0;function wings(){if(wq||!A.wing)return;wq=1;const go=()=>{const x=document.createElement('script');x.src='garden/wings.js';x.onload=()=>{const put=()=>{if(T>=END-.004&&landT>.35||T<=0&&!raf){const D=window.__gardenWings;tex('wing',D).then(()=>{window.__gardenWings=null}).catch(()=>{})}else setTimeout(put,300)};put()};x.onerror=()=>{wq=0;setTimeout(wings,5000)};document.head.appendChild(x)};setTimeout(go,600);court()}
+let wq=0;function wings(){if(wq||!A.wing)return;wq=1;const go=()=>{const x=document.createElement('script');x.src='garden/wings.js';x.onload=()=>{const put=()=>{if(T>=END-.004&&landT>.35||T<=0&&!raf){const D=window.__gardenWings;tex('wing',D).then(()=>{window.__gardenWings=null}).catch(()=>{})}else setTimeout(put,300)};put()};x.onerror=()=>{wq=0;setTimeout(wings,5000)};document.head.appendChild(x)};setTimeout(go,600)}
 // two paintings of the hall: a wide one and a tall one
 const tall=()=>VW/VH<.9,HB={w:[-400,-260,2720,1760],p:[260,-700,1800,2660]};let set='',cq=0,fq=0;const SH=['far','wa','lo','mf','nf','cl','wv'];
 const pull=f=>new Promise((ok,no)=>{const x=document.createElement('script');x.src='garden/'+f;x.onload=ok;x.onerror=no;document.head.appendChild(x)}),nap=()=>new Promise(k=>setTimeout(k,60)),calm=async()=>{while(Math.abs(V)>.002&&T<STAY)await nap()};
@@ -644,8 +643,28 @@ let mq=0,zA=0,SHP=0;async function finer(){if(mq||tx.mh||typeof WebGL2RenderingC
   tx.mh={x,w,h,r:D.r};window.__gardenGlass=null;wake()}catch(e){console.warn('glass',e);setTimeout(()=>{mq=0;finer()},9000)}}
 // 0 the picture of the hall, 1 the large one: follows how many screen dots one unit of the drawing takes
 function closeUp(p){const k=KU[0];SHP=p>=1?ss(1.6,3.2,k)*Math.max(0,Math.log2(k/1.3333)):0;return p>=1&&tx.mh?ss(1.5,2.7,k)*zA:0}
-async function court(){const w=tall()?'p':'w';if(cq||!A.up||w===set)return;cq=1;try{
-  if(!fq){await pull('flight.js');const D=window.__gardenFlight;for(const n of['mo','mi','mj','up','uq','rg','cr']){await calm();const mp=n[0]==='m'&&n!=='mo';await tex(n,D[n],mp);if(mp){gl.bindTexture(gl.TEXTURE_2D,tx[n].x);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST)}D[n]=null;await nap()}glass0(D.tiles);wheel0(D.rings);fq=1}
+// ---- pictures come in two rounds: small ones for every scene, in the order in which the visitor meets them, then the full ones, swapped in place
+const G2=()=>typeof WebGL2RenderingContext!=='undefined'&&gl instanceof WebGL2RenderingContext&&typeof createImageBitmap==='function';
+const want=async f=>{for(let k=0;;k++)try{return await pull(f)}catch(e){if(k>40)throw e;await new Promise(r=>setTimeout(r,Math.min(15000,1500*(k+1))))}};
+const near0=n=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx[n].x);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST)};
+const beat=()=>new Promise(k=>setTimeout(k,20));
+async function lite(D){for(const n in D){const[s,w,h]=D[n],raw=n==='mi'||n==='mj';await tex(n.replace(/^_/,''),s,raw,w,h);if(raw)near0(n);D[n]=null;await beat()}}
+// a full picture goes to the graphics card in thin slices, so nothing stutters, and only then takes the place of the small one
+async function full(n,src){const old=tx[n];if(!G2()||n==='flow'){await calm();await tex(n,src,n==='flow')}else{
+  const s=atob(src.slice(src.indexOf(',')+1)),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await beat();
+  let b=await createImageBitmap(new Blob([u],{type:'image/webp'}));const W=b.width,H=b.height;if(PH&&['fly','up','uq'].includes(n)){const c=await createImageBitmap(b,{resizeWidth:W>>1,resizeHeight:H>>1,resizeQuality:'medium'});b.close();b=c}
+  const w=b.width,h=b.height,x=gl.createTexture(),st=Math.max(32,Math.floor(1.6e6/w/4)),at=()=>{gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,x)};at();gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(Math.max(w,h)))+1,gl.RGBA8,w,h);
+  for(let y=0;y<h;y+=st){const k=Math.min(st,h-y),c=await createImageBitmap(b,0,y,w,k);at();gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,gl.RGBA,gl.UNSIGNED_BYTE,c);c.close();gl.activeTexture(gl.TEXTURE0);await beat()}
+  b.close();at();gl.generateMipmap(gl.TEXTURE_2D);for(const[a,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,v);gl.activeTexture(gl.TEXTURE0);tx[n]={x,w:W,h:H}}
+ if(n==='rg')band0();if(old&&old!==tx[n])gl.deleteTexture(old.x);wake()}
+function load(){if(loading)return loading;loading=(async()=>{if(!window.__liteA)await want('lite_a.js');if(!gl&&!init()){dead=1;layout();throw 0}await lite(window.__liteA);window.__liteA=null;wind0();ready=1;wake();more()})();loading.catch(e=>{console.warn('garden',e);loading=0;if(!dead)setTimeout(()=>load().catch(()=>{}),Math.min(15000,1500*++tries))});return loading}
+let rq=0;async function more(){if(rq)return;rq=1;const w=tall()?'p':'w',C='__liteC_'+w,both=Promise.all([want('lite_b.js'),want('lite_c_'+w+'.js')]);await both;
+ {const D=window.__liteB,E=window[C],I={};for(const n of SH)I[n+w]=E.img[n];await lite(D.img);glass0(D.tiles);wheel0(D.rings);await lite(I);fq=1;set=w;pieces(E.map);hall=1;window.__liteB=window[C]=null;wake()}
+ const file=(f,g)=>{let P=0;const get=()=>P||(P=window[g]?Promise.resolve():want(f+'.js'));const j=async()=>{await get();const D=window[g];for(const n in D){if(n==='map')continue;const t=f[0]==='c'?n+w:n;if(tx[t]&&(f[0]!=='c'||set===w)||n==='flow')await full(t,D[n]);D[n]=null}window[g]=null};j.get=get;return j};
+ const tree=[file('full_1','__full1'),file('full_2','__full2'),file('full_3','__full3')],room=[file('full_5','__full5'),file('court_'+w,'__gardenCourt_'+w),file('full_4','__full4'),finer];
+ while(tree.length||room.length){const q=T>STAY+.2&&room.length||!tree.length?room:tree,j=q.shift(),nx=q[0]||room[0];try{const w_=j.get?j.get():null;if(w_&&nx&&nx.get)w_.then(()=>nx.get()).catch(()=>{});await j()}catch(e){console.warn('full',e)}}
+ window.__allIn=1;dispatchEvent(new Event('allin'));wings();const ow=tall()?'p':'w';if(ow!==set)court()}
+async function court(){const w=tall()?'p':'w';if(cq||!fq||!A.up||w===set)return;cq=1;try{
   const K='__gardenCourt_'+w;if(!window[K])await pull('court_'+w+'.js');const D=window[K];for(const n of SH){await calm();await tex(n+w,D[n]);await nap()}
   const old=set;set=w;pieces(D.map);for(const n of SH){if(old&&tx[n+old]){gl.deleteTexture(tx[n+old].x);delete tx[n+old]}}
   for(const n of SH)D[n]=null;window[K]=null;hall=1;wake();setTimeout(finer,900)}catch(e){console.warn('hall',e);setTimeout(court,8000)}cq=0;if(set&&set!==(tall()?'p':'w'))court()}
@@ -744,7 +763,7 @@ function headAt(L,br){const O=A.owl,ny=O.yaw.length,np=O.pit.length,fx=cl((G.a-O
  const D=id.map(d=>orc(O.h[d].p,br)),un_=uni(D);un_[0]-=16;un_[1]-=16;un_[2]+=32;un_[3]+=16;const wt=tx.flow.w,ht=tx.flow.h;
  multi('owl',1,L,D,id.map(d=>auv('owl',O.h[d])),id.map(d=>orc(O.c[d].p,br)),id.map(d=>auv('owl',O.c[d])),ix.map(q=>[q[2],(G.a-O.yaw[q[0]])*OP[0],(G.b-O.pit[q[1]])*OP[0]]),un_,{E:[...e1,...e2],H:[0,0,G.r,osc(0,O.L+20,br)[1]],W:[cl(G.l+G.bl),G.lo,G.sl,G.sc],L2:[9.4*Math.max(.45,ca),9.4,G.x,G.y],N:[...nk,1-ss(.80,1.02,-G.a),1-ss(.44,.58,G.a)],GL:[e1[0]-5*Math.sin(G.a-.22)-2.6,e1[1]-5*Math.sin(G.b)-2.9,e2[0]-5*Math.sin(G.a+.22)-2.4,e2[1]-5*Math.sin(G.b)-2.9],
   GF:[lu,lv,0,0],FB:orc(W_.box,br),FT:id.map(d=>[((d%W_.n)*W_.w+.5)/wt,(Math.floor(d/W_.n)*3*W_.h+.5)/ht,(W_.w-1)/wt,(W_.h-1)/ht]),sh:W_.h/ht})}
-function perched(L,br){const O=A.owl,p=orc(O.body.p,br);quad('owl',4,p,auv('owl',O.body),L);headAt(L,br)}
+function perched(L,br){if(!tx.flow){flyer(NF-.01,L,{});return}const O=A.owl,p=orc(O.body.p,br);quad('owl',4,p,auv('owl',O.body),L);headAt(L,br)}
 function spr(t,f,L,br=0,base=0,o={}){const s=A[t][f],w=tx[t].w,h=tx[t].h;let[x,y,sw,sh]=o.r||spb(t,f);if(br){const b=base;const dy=(b-y)*br;y-=dy;sh*=1+br;}quad(t,4,[x,y,sw,sh],[s.a[0]/w,s.a[1]/h,s.a[2]/w,s.a[3]/h],L,o)}
 function draw(now){caption();draw_(now)}
 function draw_(now){if(!ready){paper();return}const t=now/1000,e=eio(cl((T-Z0)/(Z1-Z0))),c=cam(e),rv=cl((T-R0)/(R1-R0)),rev=rv*rv*(1.6-.6*rv)*1.0,pm=ss(2.3,3.3,T);
@@ -937,12 +956,13 @@ const front=(t,W,L,al=1)=>green('near','lv',3,t,W,L,null,al);
 // ---- the bands of stone round the sun turn slowly by themselves. A stroke of the hand urges them on; a band can also be seized and thrown
 const CRB=[810,-700,300,940],WH=[],FAST=9;let wmv=0,held=null,WB,WE;const SPIN=[.050,.040,.034,.029,.025,.021,.018];
 function wheel0(D){WB=new Float32Array(28);WE=new Float32Array(21);D.rings.forEach((g,k)=>{WB.set([g.r[0],g.r[1],g.y/D.H,g.h/D.H],k*4);WE[k*3+1]=g.per;WH.push({r0:g.r[0],r1:g.r[1],r:(g.r[0]+g.r[1])/2,st:Math.PI/[36,48,30,30,40,30,36][k],per:g.per,d:k%2?-1:1,a:0,w:0})});
- gl.bindTexture(gl.TEXTURE_2D,tx.rg.x);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(x.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))}
+ band0()}
 const geared=(k,j,w)=>{const n=Math.abs(j-k);return w*(n%2?-1:1)*Math.pow(.86,n)*Math.min(1.25,WH[k].r/WH[j].r)};
 // called every frame with the seconds gone by
 function wheelStep(dt){if(!pm4||!WH.length)return;const p=cl((T-STAY)/QL);if(p<.44){if(wmv){wmv=0;loose();for(const g of WH)g.a=g.w=0}return}
  const n=Math.max(1,Math.ceil(dt/.012)),h=dt/n,q=ss(.44,.8,p);if(held){const g=WH[held.k],a0=g.a;g.a+=(held.t-g.a)*(1-Math.exp(-dt*45));g.w+=(cl((g.a-a0)/Math.max(dt,.004),-FAST,FAST)-g.w)*(1-Math.exp(-dt*22))}
  WH.forEach((g,k)=>{if(held&&held.k===k)return;for(let i=0;i<n;i++){if(held)g.w+=(geared(held.k,k,WH[held.k].w)-g.w)*(1-Math.exp(-h*9*Math.pow(.88,Math.abs(k-held.k))));else{const b=g.d*SPIN[k]*q;g.w+=(b-g.w)*(1-Math.exp(-h*(.50+.05*Math.abs(g.w))))}g.a+=g.w*h}});wmv=1;still=0}
+function band0(){gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx.rg.x);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,Math.min(8,gl.getParameter(x.MAX_TEXTURE_MAX_ANISOTROPY_EXT)))}
 const band=(X,Y,m=0)=>{if(Y>598)return-1;const r=Math.hypot(X-960,Y-600);return WH.findIndex(g=>r>g.r0-m&&r<g.r1+m)};
 // a push on one band runs through all of them, like gears: neighbours go the other way
 function drive(k,w,grip){WH.forEach((g,j)=>{const t=cl(geared(k,j,w),-1.15,1.15);if(Math.abs(g.w)>1.3&&g.w*t>0)return;g.w+=(t-g.w)*grip*Math.pow(.88,Math.abs(j-k))})}
@@ -982,7 +1002,7 @@ function loop(now){raf=0;window.__approach&&__approach(now);if(window.__hallCove
  if(T<3.6){home();looked=0}else if(T>4.1&&!wl.go&&wl.mode==='perch')wNext();
  if(T<END-.004){if(T<5)looked=0;if(T>5.05&&!looked&&V>0){looked=1;if(wl.mode==='perch'&&!wl.cross)look(17,.24,1.7,()=>look(0,.2,.8,wNext))}}
  hush+=((Math.min(1,Math.abs(V)*150))*.42+.05-hush)*.2;
- if(ready)birdStep(dt);act(dt);wheelStep(dt);if(tx.mh&&zA<1){zA=Math.min(1,zA+dt/.5);still=0}leafStep(dt,now/1000);if(T>END-.4)brain(dt,landT>.25&&T<STAY+.02);else{Object.assign(G,{a:.25,b:.03,r:0,va:0,vb:0,vr:0,ga:.25,gb:.03,gr:0,ta:.25,tb:.03,tr:0,l:.03,lo:0,sl:0,sc:0,j:0,judge:0,n:0})}
+ if(ready)birdStep(dt);act(dt);wheelStep(dt);if(tx.mh&&zA<1){zA=Math.min(1,zA+dt/.5);still=0}leafStep(dt,now/1000);if(T>END-.4)brain(dt,landT>.25&&T<STAY+.02&&!!tx.flow);else{Object.assign(G,{a:.25,b:.03,r:0,va:0,vb:0,vr:0,ga:.25,gb:.03,gr:0,ta:.25,tb:.03,tr:0,l:.03,lo:0,sl:0,sc:0,j:0,judge:0,n:0})}
  if(VW/VH<1.25&&T<=STAY+.01)panStep(dt);
  if(T===FIN&&p===T&&hall&&!pend()){if(still<8){still++;draw(now)}}else{still=0;draw(now)}if(!document.hidden)raf=requestAnimationFrame(loop);else setTimeout(()=>{last=performance.now();raf=raf||requestAnimationFrame(loop)},400)}
 // phones: the frame follows the owl, then settles between the two birds; can be dragged sideways
@@ -1011,7 +1031,7 @@ function check(){const c=B.classList;if(c.contains('grown')&&laid<1){laid=1;layo
 new MutationObserver(check).observe(B,{attributes:true,attributeFilter:['class']});check();
 // scrolling during the intro finishes the intro instead of being ignored
 const hurry=()=>{if(B.classList.contains('locked')){const k=$('#skip');k&&k.click()}};addEventListener('wheel',e=>{if(e.deltaY>0)hurry()},{passive:true});addEventListener('touchmove',hurry,{passive:true});addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' ','End'].includes(e.key)&&e.target===B)hurry()});
-if(document.readyState==='complete')load().catch(()=>{});else addEventListener('load',()=>load().catch(()=>{}));
+load().catch(()=>{});
 window.__garden={get T(){return T},get hall(){return hall},get kind(){return set},get pc(){return PC},get dr(){return DR},get still(){return still},get wd(){return WD},get aloft(){return LV},get ly(){return LY},leafStep,touch,owlHit,greenHit,stance,get fine(){return zA},wake,get wheels(){return WH},get held(){return held},wheelStep,seize,haul,loose,get heat(){return ty},ring,get lit(){return lit},act,hop,sweep,splash,find,unit,END,STAY,FIN,set(v){layout();T=v;cv.classList.add('on');root.classList.add('ingarden');home()},G,wl,wing:()=>!!tx.wing,birdStep,pokeBird,birdHit,brain,poke,M:M_,frame(ms,o){if(o){if(o.w)Object.assign(wl,o.w);if(o.g)Object.assign(G,o.g);if(o.pan!=null)pan=o.pan}draw(ms)},load,stop(){cancelAnimationFrame(raf);raf=1}};
 })();
 </script>
@@ -1054,13 +1074,13 @@ html.inbuilder #gcue,html.inbuilder #idea,html.nearbuilder #gcue{visibility:hidd
    ready=1;measure();lang();upd()}catch(e){console.warn('builder',e)}}
  // the constructor is taken up where its own camera has the mosaic filling the screen (8% of its way), the same close-up the hall ends on
  function measure(){if(!W)return;const d=W.document,r=Math.max(0,d.documentElement.scrollHeight-W.innerHeight),rn=d.getElementById('run'),D=rn?Math.max(1,rn.offsetHeight-W.innerHeight-(W.__tail||0)):r,s0=Math.round(.08/.905*D);D_=D;
-  if(Math.abs(r-range)>1||s0!==start){range=r;start=s0;sec.style.height=Math.max(0,Math.round(r-.262/.905*D))+'px';lastIn=-1}}
+  if(Math.abs(r-range)>1||s0!==start){range=r;start=s0;sec.style.height=Math.max(0,Math.round((.905-.262)/.905*D*KS+r-D))+'px';lastIn=-1}}
  function lang(){if(!W)return;const i=['en','ru','sr'].indexOf(root.lang.slice(0,2)),b=W.document.querySelectorAll('#lang button')[i];if(b&&b.getAttribute('aria-pressed')!=='true')b.click()}
  new MutationObserver(lang).observe(root,{attributes:true,attributeFilter:['lang']});
  // ---- the approach. One camera, measured in screen dots per unit of the hall's drawing, runs from the hall's own frame to the tile that
  // comes loose first (a little above it on the way, so that the owl keeps its head in the picture). The hall draws it, then the constructor does, and they change places on the move while both show the same frame.
  const HH=()=>{const c=W&&W.document.getElementById('c');return c&&c.parentElement.clientHeight||innerHeight};
- const EA=.62,EZ=.24,NX=.262; // NX: where the constructor is on its own again, its first tile already on the way out; the ends, in window heights, over which the movement gathers and gives up its speed
+ const KS=1.4,EA=.5,EZ=.2,NX=.262; // NX: where the constructor is on its own again, its first tile already on the way out; the ends, in window heights, over which the movement gathers and gives up its speed
  let P=null,Pk='';
  const run_=(x,X,a,b)=>{const I=u=>u*u*u-u*u*u*u/2,v=1/(X-a/2-b/2);if(x<=0)return 0;if(x>=X)return 1;let r=a*I(Math.min(1,x/a));if(x>a)r+=Math.min(x,X-b)-a;if(x>X-b)r+=b*(.5-I(1-(x-X+b)/b));return r*v};
  function path(){const b=window.__hallFrame&&__hallFrame(),z=Zs(),hb=HH(),fw=fr.clientWidth||innerWidth,goal=W&&W.__goal?W.__ownAt(NX):{x:960,y:420,z:1,h:4.6},key=[b&&b.k,b&&b.x,b&&b.y,innerWidth,fw,hb,z.zoom,goal.x,goal.y,goal.h,range,start].join();if(!b)return null;if(P&&Pk===key)return P;Pk=key;
@@ -1068,7 +1088,7 @@ html.inbuilder #gcue,html.inbuilder #idea,html.nearbuilder #gcue{visibility:hidd
   const cam=s=>{const e=run_(s,X,A,Bz),k=k0*Math.pow(k1/k0,e),u=(1/k-1/k1)/(1/k0-1/k1);return{k,x:c1[0]+(c0[0]-c1[0])*u,y:c1[1]+(c0[1]-c1[1])*u-300*u*Math.pow(1-u,3),e}};
   // the hand-over ends where the frame holds nothing but glass, or a little before the drawing would run out of dots
   let s1=X*.6;for(let i=1;i<=240;i++){const s=X*i/240,c=cam(s),dx=w/2/c.k+Math.abs(c.x-960),dy=600-c.y+h/2/c.k;if(Math.hypot(dx,dy)<369&&c.y+h/2/c.k<601){s1=s;break}}
-  const s0=s1-.26*innerHeight,per=range?.905/D_:0,pw=per?Math.max(1.6,per*(X-s1)/(NX-.08)):3;return P={X,z1:goal.z,cam,s0,s1,pw,hb,h,w,fw}}
+  const s0=s1-.26*innerHeight,per=range?.905/D_/KS:0,pw=per?Math.max(1.6,per*(X-s1)/(NX-.08)):3;return P={X,z1:goal.z,cam,s0,s1,pw,hb,h,w,fw}}
  let D_=1,pos=null,pt=0,pr=0,vv=0,fed='';
  const RL=.48,DY=.43;
  function step(now){if(now===pt)return;const dt=Math.min(.05,Math.max(0,(now-pt)/1000))||.016;pt=now;const y=scrollY,d=y-(pos===null?y:pos);
@@ -1076,14 +1096,14 @@ html.inbuilder #gcue,html.inbuilder #idea,html.nearbuilder #gcue{visibility:hidd
  const calm_=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const ask=()=>{if(!pr)pr=requestAnimationFrame(t=>{pr=0;step(t)})};window.__approach=step;step.path=path;
  function apply(y){const R=runEnd(),z=Zs(),Z0=R-z.zoom,F=Z0-z.stay,p=path();
-  if(!born&&y>F-innerHeight*3)born_();
+  if(!born&&y>0&&B.classList.contains('landed')&&y>F-innerHeight*3)born_();
   const s=y-Z0,c=p&&s>0?p.cam(Math.min(s,p.X)):null;
   // the hall's side
   const key=c?s.toFixed(2)+'|'+p.X+'|'+p.hb+'|'+p.fw:'';if(key!==fed){fed=key;window.__hallCam=c;window.__garden&&__garden.wake&&__garden.wake()}
   const go_=ready&&p&&W.__goal,op=go_&&s>p.s0?ss((s-p.s0)/(p.s1-p.s0)):0;
   window.__glassCalm=!!(p&&s>p.s0-innerHeight*.45);
   // the constructor's side: the same frame, on a page place of its own
-  let n=.08,i=start;if(p&&s>p.s1){n=s<p.X?.08+(NX-.08)*Math.pow((s-p.s1)/(p.X-p.s1),p.pw):NX+(y-R)*.905/D_;i=n/.905*D_;n=Math.min(.905,n)}
+  let n=.08,i=start;if(p&&s>p.s1){n=s<p.X?.08+(NX-.08)*Math.pow((s-p.s1)/(p.X-p.s1),p.pw):NX+(y-R)*.905/D_/KS;i=n<=.905?n/.905*D_:D_+(y-R)-(.905-NX)/.905*D_*KS;n=Math.min(.905,n)}
   if(go_&&(op>0||warm_)){const q=c||p.cam(p.s0),zc=s<p.X?p.hb/(q.k*5.2137)+RL:0,t=s<p.X?ss((Math.max(s,p.s1)-p.s1)/(p.X-p.s1)):1;
    const N=[n,s<p.X?q.k:0,s<p.X?q.x:0,s<p.X?q.y:0].join();if(N!==last_){last_=N;W.__drv={v:++vv,n,par:t,cam:s<p.X?{x:q.x-(p.w-p.fw)/2/q.k,y:q.y-DY-(p.h-p.hb)/2/q.k,z:p.z1*t,h:zc-p.z1*t}:null}}if(warm_)warm_--}
   const ii=Math.round(i);if(W&&ii!==lastIn){lastIn=ii;W.scrollTo({top:ii,behavior:'instant'})}
@@ -1094,7 +1114,7 @@ html.inbuilder #gcue,html.inbuilder #idea,html.nearbuilder #gcue{visibility:hidd
  addEventListener('scroll',ask,{passive:true});addEventListener('resize',()=>{measure();upd()});
  setInterval(()=>{const a=range+'|'+start;measure();if(a!==range+'|'+start||W&&lastIn>=0&&Math.abs(W.scrollY-lastIn)>1){upd()}else if(W&&W.__goal&&last_==='')upd()},700);
  // the constructor starts loading once the owl has landed, so the folding plays smoothly
- const go=()=>setTimeout(born_,1200);
+ const go=()=>window.__allIn?setTimeout(born_,300):addEventListener('allin',()=>setTimeout(born_,300),{once:true});
  new MutationObserver(()=>{if(B.classList.contains('landed'))go()}).observe(B,{attributes:true,attributeFilter:['class']});if(B.classList.contains('landed'))go();
  // reload or "back" inside the constructor: return to the same place in it
  try{const v=window.__visit||{},b=JSON.parse(sessionStorage.getItem('supaowl-b')||'null');if(v.m==='place'&&b&&b.d===v.day&&b.y>0){want=b.y;born_()}}catch(e){}
