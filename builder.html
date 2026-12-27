@@ -4909,6 +4909,9 @@ three/build/three.module.js:
     const FEATHERS = [[5, 6, 'GGGGDD'], [4, 8, 'GGGGGGDD'], [3, 6, 'RRRRDD'], [2, 4, 'RRDD']];
     const wing = side => { const l = []; for (const [y, n, c] of FEATHERS) for (let i = 0; i < n; i++) for (let z = 2; z <= 3; z++) l.push({ x: side < 0 ? -1 - i + (y === 2 ? 1 : 0) : 11 + i - (y === 2 ? 1 : 0), y, z, c: c[i] }); return compile(l, () => side < 0 ? 2 : 3); };
     const wingL = wing(-1), wingR = wing(1);
+    // forearms for the robot dance: they stand up from the elbow
+    const fore = side => { const l = []; ['G', 'G', 'L'].forEach((c, i) => { for (let z = 2; z <= 3; z++) l.push({ x: side < 0 ? -3 : 13, y: 5 + i, z, c }); }); return compile(l, () => side < 0 ? 5 : 6); };
+    const foreL = fore(-1), foreR = fore(1);
     const letter = (() => { const l = []; ['PXXXXXP', 'XPXXXPX', 'XXPQPXX', 'XXXXXXX'].forEach((r, i) => [...r].forEach((c, x) => l.push({ x: x + 2, y: -1 - i, z: 4, c }))); return compile(l, () => 7); })();
 
     // ---------- drawing ----------
@@ -4945,32 +4948,34 @@ three/build/three.module.js:
       cx.beginPath(); let any = 0; for (let e = 0; e < 4; e++) if (!open || !open[e]) { const a = q[e], b = q[(e + 1) % 4]; cx.moveTo(a[0], -a[1]); cx.lineTo(b[0], -b[1]); any = 1; }
       if (any) { cx.strokeStyle = ink(c, 0.62); cx.lineWidth = SW; cx.stroke(); }
     };
-    // o: {yaw,pitch,roll,up, lean,sway, al,ar, lay:[lift per layer], tw:[turn per layer], nest, blink, dye:{c,y}}; bricks with b.o are drawn on their own: {hid} or {x,y,z,a}
+    // o: {yaw,pitch,roll,up, lean,sway, al,ar, lay:[lift per layer], tw:[turn per layer], half:turn of the upper half, fore,el,er: forearms, sx, nest, blink, eyes, dye:{c,y}}; bricks with b.o are drawn on their own: {hid} or {x,y,z,a}
     const paint = o => {
       if (fit() || true) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); }
       cx.setTransform(U, 0, 0, U, (MG - vb[0]) * U, (MG - vb[1]) * U); cx.lineJoin = 'round'; cx.lineCap = 'round';
       const a = o.yaw * RAD, p = o.pitch * RAD, r = (o.roll || 0) * RAD, ca = Math.cos(a), sa = Math.sin(a), cp = Math.cos(p), sp = Math.sin(p), cr = Math.cos(r), sr = Math.sin(r);
       const v0 = [ca, 0, sa], v1 = [sa * sp, cp, -ca * sp], v2 = [-sa * cp, sp, ca * cp];
       let cam = [...v0.map((q, i) => q * cr - v1[i] * sr), 0, ...v0.map((q, i) => q * sr + v1[i] * cr), o.up || 0, ...v2, 0];
-      cam = mul(cam, [1, 0, 0, -C0[0], 0, 1, 0, -C0[1], 0, 0, 1, -C0[2]]);
+      cam[3] = o.sx || 0; cam = mul(cam, [1, 0, 0, -C0[0], 0, 1, 0, -C0[1], 0, 0, 1, -C0[2]]);
       if (o.lean || o.sway) cam = mul(cam, rotAt((o.lean || 0) * RAD, 0, (o.sway || 0) * RAD, [5.5, 0, 2.5]));
       const armOn = o.al || o.ar, lay = o.lay, tw = o.tw;
       const PM = { 0: cam, 7: cam };
-      PM[2] = armOn ? mul(cam, rotAt(0, 0, -o.al * RAD, [1, 5.4 * H, 2.5])) : cam; PM[3] = armOn ? mul(cam, rotAt(0, 0, o.ar * RAD, [10, 5.4 * H, 2.5])) : cam;
+      const AM = { 2: armOn ? rotAt(0, 0, -o.al * RAD, [1, 5.4 * H, 2.5]) : null, 3: armOn ? rotAt(0, 0, o.ar * RAD, [10, 5.4 * H, 2.5]) : null };
+      for (const k of [2, 3]) PM[k] = AM[k] ? mul(cam, AM[k]) : cam;
+      if (o.fore) { const hip = o.half ? mul(cam, rotAt(0, o.half * RAD, 0, [5.5, 0, 2.5])) : cam; const el = (a, x, d) => mul(mul(hip, rotAt(0, 0, a * RAD, [x, 6.98, 2.5])), [1, 0, 0, d, 0, 1, 0, .48, 0, 0, 1, 0]); PM[5] = el(o.el, -2.38, .12); PM[6] = el(-o.er, 13.38, -.12); }
       const lg = []; if (lay) lay.forEach((h, y) => { lg[y] = y && (Math.abs(h - lay[y - 1]) > 1e-3 || tw && Math.abs(tw[y] - tw[y - 1]) > 1e-3) ? lg[y - 1] + 1 : y ? lg[y - 1] : 0; });
       const gs = new Map(), grp = v => (v.p && armOn ? v.p : 0) + (lay ? 8 * (lg[v.y] || 0) : 0);
-      const lk = v => { const id = v.p + (lay ? 8 * v.y : 0); let g = gs.get(id); if (!g) { let m = PM[v.p]; if (lay && lay[v.y]) m = mul(m, [1, 0, 0, 0, 0, 1, 0, lay[v.y], 0, 0, 1, 0]); if (tw && tw[v.y]) m = mul(m, rotAt(0, tw[v.y] * RAD, 0, [5.5, 0, 2.5])); gs.set(id, g = look(m)); } return g; };
+      const lk = v => { const id = v.p + (lay ? 8 * v.y : 0); let g = gs.get(id); if (!g) { const turned = v.p < 5 && tw && tw[v.y]; let m = turned ? cam : PM[v.p]; if (v.p < 5 && lay && lay[v.y]) m = mul(m, [1, 0, 0, 0, 0, 1, 0, lay[v.y], 0, 0, 1, 0]); if (turned) { m = mul(m, rotAt(0, tw[v.y] * RAD, 0, [5.5, 0, 2.5])); if (AM[v.p]) m = mul(m, AM[v.p]); } gs.set(id, g = look(m)); } return g; };
       const out = [];
       const add = M => {
         const cs = M.cells; for (const v of cs) v.g = v.br.o ? -1 : grp(v);
         const tied = (v, i) => i >= 0 && cs[i].g === v.g;
-        for (const v of cs) { if (v.g < 0) continue; let open = 0; for (const i of v.nb) if (!tied(v, i)) { open = 1; break; } if (open) { const g = lk(v); out.push({ d: Z(g.m, v.x + .5, (v.y + .5) * H, v.z + .5) + (tw || o.nest ? v.y * 1000 : 0), v, g, tied, cs }); } }
+        for (const v of cs) { if (v.g < 0) continue; let open = 0; for (const i of v.nb) if (!tied(v, i)) { open = 1; break; } if (open) { const g = lk(v); out.push({ d: Z(g.m, v.x + .5, (v.y + .5) * H, v.z + .5) + (o.half ? v.y > 2 ? 1000 : 0 : tw || o.nest ? v.y * 1000 : 0), v, g, tied, cs }); } }
         for (const b of M.bricks) { const q = b.o; if (!q || q.hid) continue; const c = [(b.x0 + b.x1 + 1) / 2, (b.y + .5) * H, b.z + .5], m = mul(PM[b.p], q.a ? rotAt(q.a * (b.r[0] - .5) * 2, q.a * (b.r[1] - .5) * 2, q.a * (b.r[2] - .5) * 2, c, [q.x || 0, q.y || 0, q.z || 0]) : [1, 0, 0, q.x || 0, 0, 1, 0, q.y || 0, 0, 0, 1, q.z || 0]); out.push({ d: Z(m, ...c), b, g: look(m) }); }
       };
-      add(o.model); if (o.wings) { add(wingL); add(wingR); } if (o.letter) add(letter);
+      add(o.model); if (o.wings) { add(wingL); add(wingR); } if (o.fore) { add(foreL); add(foreR); } if (o.letter) add(letter);
       out.sort((m, n) => m.d - n.d);
       for (const { v, b, g, tied, cs } of out) {
-        const m = g.m, dye = o.dye, col = v && (o.blink && v.c === 'K' ? 'D' : dye && v.c !== 'K' && v.c !== 'L' && !v.h && Math.abs(v.y - dye.y) < 1.6 ? dye.c : v.c);
+        const m = g.m, dye = o.dye, col = v && (v.c === 'K' && (o.blink || o.eyes) ? o.blink ? 'D' : o.eyes : dye && v.c !== 'K' && v.c !== 'L' && !v.h && Math.abs(v.y - dye.y) < 1.6 ? dye.c : v.c);
         if (b) {
           for (let d = 0; d < 6; d++) if (g.f[d]) quad(g, b.c, d, QUAD[d].map(q => { const x = q[0] ? b.x1 + 1 : b.x0, y = (b.y + q[1]) * H, z = b.z + q[2]; return [X(m, x, y, z), Y(m, x, y, z)]; }));
           if (g.stud) for (let x = b.x0; x <= b.x1; x++) drawStud(g, b.c, x + .5, (b.y + 1) * H, b.z + .5);
@@ -4994,7 +4999,12 @@ three/build/three.module.js:
     const home = () => { cv.style.transform = ''; cv.style.opacity = ''; box.classList.remove('fly'); if (box.parentNode !== stage) stage.appendChild(box); sharp = 1; };
     // the feathers and the letter click on brick by brick, and off again
     const clip = (M, k, sx, dy) => { for (const b of M.bricks) { const e = cl(k * 1.9 - b.k * 0.9); b.o = e <= 0 ? { hid: 1 } : e >= 1 ? null : { x: sx * (1 - e) ** 2, y: dy * (1 - e) ** 2, a: 2.4 * (1 - e) ** 2 }; } };
-    const DUR = { build: TOTAL, wave: 1.25, down: 1.3, twist: 1.5, burst: 1.9, nest: 2.5, flap: 0.8, bow: 1, spin: 0.95, dance: 1.5, hello: 1.35, dye: 1.15, fly: 6.6 };
+    // robot: left and right forearm (0 up, 90 out, 180 down), turn, tilt, bow, rise, twist of the upper half
+    const DANCE = [
+      [90, 90], [0, 180], [180, 0], [0, 0, 0, 0, -5, .7], [180, 180, 0, 0, 13], [0, 180, -28], [180, 0, 28], [0, 0, 0, 0, 0, 0, -30], [0, 0, 0, 0, 0, 0, 30],
+      [0, 90, 0, -9], [90, 0, 0, 9], [180, 0], [0, 180], [90, 90]
+    ];
+    const DUR = { build: TOTAL, wave: 1.25, down: 1.3, twist: 1.5, burst: 1.9, nest: 2.5, robot: 5.8, flap: 0.8, bow: 1, spin: 0.95, dance: 1.5, hello: 1.35, dye: 1.15, fly: 6.6 };
     const pose = () => {
       const M = owl(hatI), t = act ? act.t : 0, step = cl(Math.abs(spin) / 90) * Math.sin(cur.turn * 0.22); // she turns on her feet, waddling
       const o = { model: M, yaw: YAW + cur.turn, pitch: PITCH, roll: 0, up: 0.35 * Math.abs(step) + cur.hop * Math.abs(Math.sin(clock * 7.5)), lean: cur.lean, sway: 3.5 * step, al: cur.arm, ar: cur.arm };
@@ -5024,6 +5034,14 @@ three/build/three.module.js:
         o.yaw += sit * (-26 * ss(.7, .9, t) + 48 * ss(1.1, 1.3, t)); o.sway += 3.5 * Math.sin((t - .56) * 26) * ss(.56, .58, t) * (1 - ss(.6, .85, t));
         const j = cl((t - 1.72) / 0.58); o.up += 0.4 * Math.sin(Math.PI * cl(t / .16)) + 1.5 * 4 * j * (1 - j); const w = Math.sin(Math.PI * j); o.al += 60 * w; o.ar += 60 * w;
         for (const [n, at] of [[1, .28], [2, .54], [3, 2.28]]) if (t >= at && (act.n || 0) < n) { act.n = n; bump(); }
+      }
+      if (act.k === 'robot') { // a robot dance: snap, hold, snap; forearms click on, bend square at the elbows, the body turns in steps, the eyes light up
+        const on = ss(0, .22, t) * (1 - ss(5.45, 5.7, t)), f = Math.max(0, t - .35) / 0.37, n = Math.min(DANCE.length - 1, Math.floor(f)), q = f - n, a = DANCE[Math.max(0, n - 1)], b = DANCE[n];
+        const k = ss(0, .3, q) + .08 * Math.sin(Math.PI * cl((q - .3) / .28)), g = i => lerp(a[i] || 0, b[i] || 0, k);
+        o.al += 90 * on; o.ar += 90 * on; o.el = g(0); o.er = g(1); o.sx = 3.6 * on; o.yaw = lerp(o.yaw, 9, on) + g(2) * on; o.sway += g(3); o.lean += g(4); o.up += g(5);
+        const w = g(6); if (Math.abs(w) > .05) { o.half = w; o.lay = Array(14).fill(0); o.tw = o.lay.map((_, y) => y > 2 ? w : 0); }
+        const c = Math.min(t / .5 - .25, (5.5 - t) / .4); o.fore = c > 0; if (o.fore) { clip(foreL, c, 3, -2); clip(foreR, c, -3, -2); }
+        if (t > .2 && t < 5.4) o.eyes = Math.floor(f * 2) % 9 === 6 ? 'B' : 'C';
       }
       // glad about a brick on the plate
       const mid = (a, b, c, d) => ss(a, b, t) * (1 - ss(c, d, t));
@@ -5094,7 +5112,7 @@ three/build/three.module.js:
       if (still) paint(pose()); else { hatT = 0; wake(); }
     };
     // six ways to be glad, picked at random every time; only the last two are left out, so that nothing looks stuck
-    const JOYS = ['flap', 'spin', 'dye', 'hello', 'bow', 'dance'], TAPS = ['wave', 'down', 'twist', 'burst', 'nest']; let past = [];
+    const JOYS = ['flap', 'spin', 'dye', 'hello', 'bow', 'dance'], TAPS = ['wave', 'down', 'twist', 'burst', 'nest', 'robot']; let past = [];
     const glad = c => {
       if (state !== 'done' || act) return;
       const l = JOYS.filter(k => !past.includes(k)), k = l[Math.floor(Math.random() * l.length)];
